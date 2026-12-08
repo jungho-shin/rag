@@ -2,7 +2,7 @@
 
 장애 분석 에이전트가 호출하는 도구의 입력·출력·상한을 정의한다. 가드레일(읽기 전용, 쿼리 템플릿, 민감정보 마스킹)은 프롬프트가 아니라 이 계층에서 강제한다.
 
-![도구 계약 다이어그램](images/01-tool-contract.svg)
+![도구 계약 다이어그램](images/architecture.svg)
 
 ## 0. 전제
 
@@ -65,15 +65,20 @@ class Reranker(Protocol):   # 선택
 
 ### 3.2 사례·런북 (Milvus 2.6)
 
-**`case_search`** — 확정 장애 사례 검색
+**`case_search`** — 확정 장애 사례 검색 (원인 판단과 대응 방안 양쪽에 사용)
 - 입력: `query`, `filters{service?, component?, since?}`, `top_k ≤ 10`
 - 방식: dense 벡터 + BM25(Milvus 전문 검색) 하이브리드, RRF 결합, 선택적 Reranker.
-- 출력: `items[{case_id, title, symptom, root_cause, resolution, occurred_at, score, evidence_ref}]`
+- 출력: `items[{case_id, title, symptom, root_cause, resolution, action_type, outcome, occurred_at, score, evidence_ref}]`
 
 **`runbook_search`** — 사내 위키 런북(보조 근거) 검색
 - 입력: `query`, `filters{service?}`, `top_k ≤ 5`
 - 출력: `items[{doc_id, title, section, snippet, updated_at, score, evidence_ref(위키 링크)}]`
-- 비고: 런북은 보조 근거. 보고서에서 원인 근거로 단독 사용 불가, "다음 확인 사항" 근거로만.
+- 비고: 원인 판단에서는 보조 근거(단독 사용 불가). 대응 방안(③)에서는 1급 근거. [02. 대응 방안 탐색](02-remediation-search.md) 참고.
+
+**`runbook_get`** — 런북 섹션 절차 전문
+- 입력: `doc_id`, `section`
+- 출력: `{title, section, steps[], precheck[], rollback[], updated_at, evidence_ref}`
+- 비고: `runbook_search` 결과에 나온 `doc_id`만 허용.
 
 ### 3.3 실행 상태·이력 (Airflow API, StarRocks)
 
@@ -86,17 +91,18 @@ class Reranker(Protocol):   # 선택
 - 출력: `lines[마스킹]`, `evidence_ref`
 
 **`execution_history`** — StarRocks 템플릿 쿼리
-- 입력: `template_id`(예: `recent_failures_same_dag`, `duration_trend`, `failure_rate_by_task`), `dag_id`, `days ≤ 30`
+- 입력: `template_id`(예: `recent_failures_same_dag`, `duration_trend`, `failure_rate_by_task`, `remediation_outcomes`), `dag_id`, `days ≤ 30` (`remediation_outcomes`만 ≤ 90)
 - 출력: `rows[≤50]`, `columns`, `evidence_ref(쿼리 템플릿 id + 파라미터)`
 
 ## 4. 세션 예산 (초기값, 평가로 조정)
 
 | 항목 | 초기값 |
 |---|---|
-| 에이전트 루프 단계 수 | 8 |
+| ② 원인 분석 루프 단계 수 | 8 |
 | 도구 호출 수 | 20 |
 | 누적 로그 조회 시간 범위 | 24시간 |
 | 벽시계 시간 | 3분 |
+| ③ 대응 방안 탐색 | 원인 후보 3개, 도구 12회, 1분 (별도 예산) |
 | LLM 누적 토큰 | 설정값(모델 확정 후) |
 
 ## 5. 열린 질문
