@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 740" role="img" aria-label="입력이 에이전트 서비스로 들어가 원인 분석 후 대응 방안을 탐색하고 보고한다. 에이전트는 도구 게이트웨이를 거쳐서만 OpenSearch, Airflow API, StarRocks, Milvus를 읽는다. 채택한 조치 결과와 위키 런북은 Airflow DAG를 통해 Milvus에 다시 색인된다."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 920" role="img" aria-label="입력이 에이전트 서비스로 들어가 원인 분석 후 대응 방안을 탐색하고 보고한다. 에이전트는 도구 게이트웨이를 거쳐서만 OpenSearch, Airflow API, Milvus, StarRocks를 읽고, 보고와 채택 조치는 별도 쓰기 경로로 StarRocks에 기록한다. 아래의 Airflow 데이터 준비 DAG들이 각 저장소를 채운다."><style>
 text{fill:#1d1f23;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .b{fill:#f4f4f2;stroke:#c9c8c3}.b2{fill:#e9e8e4;stroke:#c9c8c3}.w{fill:#fff;stroke:#c9c8c3}
 .ab{fill:none;stroke:#2f6fdb;stroke-width:2}.al{fill:#e8f0fd;stroke:#2f6fdb;stroke-width:1.5}.hl{fill:#fff1e8;stroke:#d9480f;stroke-width:2}
-.t{font-size:14px;font-weight:700}.s{font-size:12px}.m{fill:#5d636c}.code{font-family:Menlo,Consolas,monospace;font-size:12px}
+.wr{fill:none;stroke:#d9480f;stroke-width:1.8}.wf{fill:#d9480f}text.wt{fill:#d9480f}.lbl{fill:#fff;stroke:none}
+.t{font-size:14px;font-weight:700}.s{font-size:12px}text.m,.m text,.m{fill:#5d636c}.code{font-family:Menlo,Consolas,monospace;font-size:12px}
 .ar{stroke:#5d636c;stroke-width:1.4;fill:none}.dash{stroke-dasharray:5 4}
-</style><rect width="1210" height="740" fill="#fff"/>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d636c"/></marker></defs>
+</style><rect width="1270" height="920" fill="#fff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d636c"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="wf"/></marker></defs>
 
 <!-- inputs -->
 <rect class="w" x="20" y="70" width="180" height="56" rx="8"/><text class="t" x="110" y="103" text-anchor="middle">사용자 질문</text>
 <rect class="w" x="20" y="146" width="180" height="56" rx="8"/><text class="t" x="110" y="179" text-anchor="middle">Grafana 알림 웹훅</text>
-<rect class="w" x="20" y="350" width="180" height="60" rx="8"/><text class="t" x="110" y="375" text-anchor="middle">분석·대응 보고 수신</text><text class="s m" x="110" y="395" text-anchor="middle">사용자·알림 채널</text>
+<rect class="w" x="20" y="384" width="180" height="60" rx="8"/><text class="t" x="110" y="409" text-anchor="middle">분석·대응 보고 수신</text><text class="s m" x="110" y="429" text-anchor="middle">사용자·알림 채널</text>
 <path class="ar" d="M200,98 H250" marker-end="url(#ah)"/><path class="ar" d="M200,174 H230 V120 H250" marker-end="url(#ah)"/>
-<path class="ar" d="M250,380 H200" marker-end="url(#ah)"/>
+<path class="ar" d="M250,414 H200" marker-end="url(#ah)"/>
 
 <!-- agent service -->
 <rect class="ab" x="250" y="30" width="320" height="590" rx="12"/>
@@ -25,7 +27,7 @@ text{fill:#1d1f23;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothi
 <text class="s" x="410" y="195" text-anchor="middle">가설 → 도구 호출 → 근거 추가</text>
 <text class="s" x="410" y="213" text-anchor="middle">8단계 · 도구 20회 · 3분</text><text class="s m" x="410" y="230" text-anchor="middle">출력: 원인 후보 + 확신도</text>
 <path class="ar" d="M410,238 V250" marker-end="url(#ah)"/>
-<rect class="hl" x="270" y="252" width="280" height="104" rx="8"/><text class="t" x="410" y="275" text-anchor="middle">③ 대응 방안 탐색 (신규)</text>
+<rect class="al" x="270" y="252" width="280" height="104" rx="8"/><text class="t" x="410" y="275" text-anchor="middle">③ 대응 방안 탐색</text>
 <text class="s" x="410" y="295" text-anchor="middle">원인 후보 상위 3개별</text>
 <text class="s" x="410" y="313" text-anchor="middle">사례 조치 → 런북 절차 → 조치 성공률</text>
 <text class="s" x="410" y="331" text-anchor="middle">출처 없는 조치는 제안 안 함</text><text class="s m" x="410" y="348" text-anchor="middle">도구 12회 · 1분 (별도 예산)</text>
@@ -45,7 +47,7 @@ text{fill:#1d1f23;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothi
 
 <!-- gateway -->
 <rect class="b" x="660" y="30" width="200" height="590" rx="12"/>
-<text class="t" x="760" y="56" text-anchor="middle">도구 게이트웨이</text><text class="s m" x="760" y="74" text-anchor="middle">공통 규약 강제</text>
+<text class="t" x="760" y="56" text-anchor="middle">도구 게이트웨이</text><text class="s m" x="760" y="74" text-anchor="middle">읽기 경로 · 공통 규약 강제</text>
 <g class="s">
 <rect class="w" x="674" y="90" width="172" height="60" rx="6"/><text x="760" y="115" text-anchor="middle" font-weight="700">읽기 전용</text><text x="760" y="135" text-anchor="middle">백엔드도 읽기 권한만</text>
 <rect class="w" x="674" y="164" width="172" height="60" rx="6"/><text x="760" y="189" text-anchor="middle" font-weight="700">쿼리 템플릿</text><text x="760" y="209" text-anchor="middle">자유 쿼리 금지</text>
@@ -58,30 +60,53 @@ text{fill:#1d1f23;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothi
 
 <!-- backends -->
 <path class="ar" d="M860,85 H910" marker-end="url(#ah)"/><path class="ar" d="M860,205 H910" marker-end="url(#ah)"/>
-<path class="ar" d="M860,330 H910" marker-end="url(#ah)"/><path class="ar" d="M860,490 H910" marker-end="url(#ah)"/>
+<path class="ar" d="M860,350 H910" marker-end="url(#ah)"/><path class="ar" d="M860,520 H910" marker-end="url(#ah)"/>
 <text class="s m" x="885" y="77" text-anchor="middle">읽기</text>
 <rect class="b" x="910" y="30" width="280" height="110" rx="10"/><text class="t" x="930" y="56">로그 · OpenSearch</text>
 <text class="code" x="930" y="84">log_search</text><text class="s m" x="1060" y="84">템플릿별 그룹</text>
 <text class="code" x="930" y="106">log_context</text><text class="s m" x="1060" y="106">앞뒤 ≤20줄</text>
-<text class="s m" x="930" y="128">분석 대상 시스템 로그 적재</text>
+<text class="s m" x="930" y="128">로그 문서에 log_template_id</text>
 <rect class="b" x="910" y="160" width="280" height="96" rx="10"/><text class="t" x="930" y="186">실행 상태 · Airflow API</text>
 <text class="code" x="930" y="214">dag_run_status</text><text class="s m" x="1060" y="214">GET 전용</text>
 <text class="code" x="930" y="236">task_log_tail</text><text class="s m" x="1060" y="236">≤200줄</text>
-<rect class="b" x="910" y="276" width="280" height="120" rx="10"/><text class="t" x="930" y="302">실행 이력 · StarRocks</text>
-<text class="code" x="930" y="328">execution_history</text><text class="s m" x="1080" y="328">≤30일</text>
-<text class="s" x="930" y="350">+ remediation_outcomes (≤90일)</text>
-<text class="s m" x="930" y="372">보고 이력 · 채택 조치·결과</text><text class="s m" x="930" y="388">도구 감사 로그 저장</text>
-<rect class="hl" x="910" y="416" width="280" height="164" rx="10"/><text class="t" x="930" y="442">사례·런북 · Milvus 2.6</text>
-<text class="code" x="930" y="468">case_search</text><text class="s m" x="1060" y="468">top_k ≤10, 조치 포함</text>
-<text class="code" x="930" y="490">runbook_search</text><text class="s m" x="1060" y="490">top_k ≤5</text>
-<text class="code" x="930" y="512">runbook_get</text><text class="s m" x="1060" y="512">절차 전문 (신규)</text>
-<text class="s m" x="930" y="540">dense + BM25 하이브리드, RRF</text><text class="s m" x="930" y="560">런북은 섹션 단위 청킹</text>
+<rect class="al" x="910" y="276" width="280" height="160" rx="10"/><text class="t" x="930" y="302">사례·런북 · Milvus 2.6</text>
+<text class="code" x="930" y="328">case_search</text><text class="s m" x="1060" y="328">top_k ≤10, 조치 포함</text>
+<text class="code" x="930" y="350">runbook_search</text><text class="s m" x="1060" y="350">top_k ≤5</text>
+<text class="code" x="930" y="372">runbook_get</text><text class="s m" x="1060" y="372">절차 전문</text>
+<text class="s m" x="930" y="400">dense + BM25 하이브리드, RRF</text><text class="s m" x="930" y="420">런북 섹션 단위 · model_id 기록</text>
+<rect class="b" x="910" y="456" width="280" height="164" rx="10"/><text class="t" x="930" y="482">실행 이력 · StarRocks</text>
+<text class="code" x="930" y="508">execution_history</text><text class="s m" x="1080" y="508">≤30일</text>
+<text class="s" x="930" y="528">+ remediation_outcomes (≤90일)</text>
+<text class="s m" x="930" y="552">dag_run · task_instance · lineage</text>
+<text class="s m" x="930" y="572">agent_reports · remediation_outcomes</text>
+<text class="s m" x="930" y="592">agent_tool_calls · eval_results</text>
 
-<!-- indexing -->
-<rect class="w" x="660" y="650" width="200" height="70" rx="10"/><text class="t" x="760" y="680" text-anchor="middle">사내 위키 런북</text><text class="s m" x="760" y="700" text-anchor="middle">대응 방안 1급 근거</text>
-<path class="ar" d="M860,685 H910" marker-end="url(#ah)"/>
-<rect class="w" x="910" y="630" width="280" height="96" rx="10"/><text class="t" x="1050" y="656" text-anchor="middle">Airflow 분석 DAG</text>
-<text class="s" x="1050" y="678" text-anchor="middle">확정 장애·런북 청킹·임베딩 색인</text><text class="s" x="1050" y="696" text-anchor="middle">채택 조치 결과 → 사례 재색인</text><text class="s m" x="1050" y="714" text-anchor="middle">로그 템플릿 갱신 · 야간 평가</text>
-<path class="ar dash" d="M1050,630 V582" marker-end="url(#ah)"/><text class="s m" x="1060" y="612">색인</text>
-<path class="ar dash" d="M1192,336 H1202 V678 H1192" marker-end="url(#ah)"/>
+<!-- write path -->
+<path class="wr" d="M410,620 V650 H1050 V622" marker-end="url(#aw)"/>
+<rect class="lbl" x="582" y="638" width="356" height="24" rx="4"/>
+<text class="s wt" x="760" y="655" text-anchor="middle">쓰기 경로: ④ 보고 · 채택 조치·결과 기록 (전용 계정, insert만)</text>
+
+<!-- data preparation band -->
+<rect class="b" x="20" y="690" width="1170" height="216" rx="12"/>
+<text class="t" x="40" y="716">데이터 준비 · Airflow DAG</text><text class="s m" x="230" y="716">에이전트가 읽는 저장소를 채운다</text>
+<text class="s m" x="40" y="742">원천</text><text class="s m" x="330" y="742">DAG</text>
+<g class="s">
+<rect class="w" x="40" y="750" width="250" height="34" rx="6"/><text x="165" y="772" text-anchor="middle">분석 대상 시스템 로그</text>
+<rect class="w" x="40" y="792" width="250" height="34" rx="6"/><text x="165" y="814" text-anchor="middle">Airflow 메타DB</text>
+<rect class="w" x="40" y="834" width="250" height="34" rx="6"/><text x="165" y="856" text-anchor="middle">사내 위키 런북 · 확정 장애 기록</text>
+<rect class="w" x="40" y="876" width="250" height="24" rx="6"/><text x="165" y="893" text-anchor="middle">평가셋 (확정 장애 정답)</text>
+<rect class="w" x="330" y="750" width="330" height="34" rx="6"/><text x="345" y="772" font-weight="700">로그 템플릿 마이닝</text><text class="m" x="475" y="772">수집 시 log_template_id 부착</text>
+<rect class="w" x="330" y="792" width="330" height="34" rx="6"/><text x="345" y="814" font-weight="700">실행 이력 동기화</text><text class="m" x="475" y="814">주기 동기화 · lineage 구성</text>
+<rect class="w" x="330" y="834" width="330" height="34" rx="6"/><text x="345" y="856" font-weight="700">사례·런북 색인</text><text class="m" x="475" y="856">청킹 · 임베딩 · 조치 결과 재색인</text>
+<rect class="w" x="330" y="876" width="330" height="24" rx="6"/><text x="345" y="893" font-weight="700">야간 평가</text><text class="m" x="475" y="893">검색·보고·템플릿 품질</text>
+</g>
+<path class="ar" d="M290,767 H330" marker-end="url(#ah)"/><path class="ar" d="M290,809 H330" marker-end="url(#ah)"/>
+<path class="ar" d="M290,851 H330" marker-end="url(#ah)"/><path class="ar" d="M290,888 H330" marker-end="url(#ah)"/>
+<!-- buses to stores -->
+<path class="ar" d="M660,767 H1206 V85 H1192" marker-end="url(#ah)"/>
+<path class="ar" d="M660,809 H1218 V538 H1192" marker-end="url(#ah)"/>
+<path class="ar" d="M660,851 H1230 V356 H1192" marker-end="url(#ah)"/>
+<path class="ar" d="M660,888 H1242 V600 H1192" marker-end="url(#ah)"/>
+<text class="s m" x="700" y="762">→ OpenSearch</text><text class="s m" x="700" y="804">→ StarRocks</text>
+<text class="s m" x="700" y="846">→ Milvus (채택 조치 결과는 StarRocks에서 읽음)</text><text class="s m" x="700" y="883">→ StarRocks eval_results</text>
 </svg>
