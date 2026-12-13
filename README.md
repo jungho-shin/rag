@@ -6,3 +6,7 @@
 
 - [장애 분석 에이전트](docs/incident-agent/README.md)
 - 사내 위키 RAG 흐름도 (Obsidian + Agent / 수동 Index + Milvus): [wiki-rag-flow.png](docs/wiki-rag/images/wiki-rag-flow.png)
+
+## 시험 결과
+
+- [RAG 세 방식 시험 결과 (2026-12-12)](docs/wiki-rag/eval/results-2026-12-12.md)
