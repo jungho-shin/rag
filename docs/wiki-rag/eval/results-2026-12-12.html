@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>RAG 세 방식 시험 결과</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: single reading column (~72ch), sticky-free section index at top, wide tables/diagrams scroll in place */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #23283a; --muted: #5a6478; --rule: #dde1e8;
+  --accent: #b5481f; --code-bg: #eef0f4;
+  --sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171a22; --surface: #1f2330; --fg: #e4e7ee; --muted: #a0a8b8; --rule: #323849;
+  --accent: #ec8a5c; --code-bg: #2a2f3d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #171a22; --surface: #1f2330; --fg: #e4e7ee; --muted: #a0a8b8; --rule: #323849;
+  --accent: #ec8a5c; --code-bg: #2a2f3d; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 600; line-height: 1.25; margin: 6px 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 8px; font-size: 13.5px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--accent); }
+h2 { font-size: 21px; font-weight: 600; margin: 44px 0 12px; padding-top: 8px; text-wrap: balance; }
+h3 { font-size: 16.5px; font-weight: 600; margin: 28px 0 8px; }
+p, ul, ol { max-width: 72ch; margin: 0 0 12px; }
+ul, ol { padding-left: 1.3em; }
+li { margin: 3px 0; }
+strong { font-weight: 600; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+.scroll { overflow-x: auto; margin: 0 0 16px; }
+table { border-collapse: collapse; font-size: 13.5px; line-height: 1.55; background: var(--surface); min-width: 100%; }
+th, td { border: 1px solid var(--rule); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--code-bg); }
+td { font-variant-numeric: tabular-nums; }
+figure { margin: 8px 0 20px; }
+figure .scroll { background: #f5f5f5; border: 1px solid var(--rule); border-radius: 8px; }
+figure svg { display: block; width: 100%; height: auto; min-width: 900px !important; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: -8px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+<div class="wrap">
+<div class="eyebrow">experiments/rag3 · 2026-12-12 (12-13 추가)</div>
+<h1>RAG 세 방식 시험 결과</h1>
+<p class="sub">2026-12-12, 평가셋 v1 11문항, 케이스마다 2회. 같은 LangGraph 가이드북을 목차 · 위키 + Agent · 임베딩만, 세 방식으로 넣고 같은 11문항으로 견준 결과</p>
+<nav><a href="#s2">평가 목적</a><a href="#s23">전체 흐름</a><a href="#s50">케이스별 설정</a><a href="#s74">평가셋 (v1, 11문항)</a><a href="#s97">결과</a><a href="#s111">문항별 차이</a><a href="#s122">해석</a><a href="#s128">평가셋 손볼 점</a><a href="#s133">추가 (2026-12-13): 케이스 2 를 rager 서비스로 옮겨 다시 잼</a></nav>
+
+<h2 id="s2">평가 목적</h2>
+<p>rager 에 문서를 <strong>어떤 모양으로 저장해야 답이 더 좋아지는지</strong> 정하려는 시험이다. 보통의 RAG 는 문서를 조각내 임베딩만 한다(케이스 3). 그런데 책 · 매뉴얼처럼 목차가 있는 문서는 구조를 함께 쓰면 더 나을 것이라 보았다. 구조를 쓰는 방법 두 가지를 기본 방식과 같은 조건에서 견준다.</p>
+<div class="scroll"><table><thead><tr><th>케이스</th><th>확인하려는 생각</th></tr></thead><tbody><tr><td>1. 목차 그대로</td><td>원래 목차(부모 · 형제 · 자식 쪽)를 따라 근거를 넓히면, 답이 든 조각을 놓치는 일이 줄어든다</td></tr><tr><td>2. LLM 이 만든 위키 + Agent</td><td>LLM 이 미리 쪽마다 요약 · 주제 index 를 만들어 두고 Agent 가 골라 읽으면, 검색 없이도 더 정확히 답한다</td></tr><tr><td>3. 임베딩만</td><td>비교 기준 (지금 많이 쓰는 방식)</td></tr></tbody></table></div>
+<p>이 시험으로 답하려는 질문:</p>
+<ol><li><strong>정확도:</strong> 구조를 쓰는 방식(1 · 2)이 임베딩만(3)보다 정답을 더 많이 맞히는가?</li><li><strong>어디서 갈리는가:</strong> 차이가 정답 쪽을 찾는 데서 나는가, 찾은 쪽에서 답이 든 조각을 가져오는 데서 나는가?</li><li><strong>비용:</strong> 더 맞힌다면 답변 시간 · 토큰을 얼마나 더 쓰는가? 서비스에 넣을 만한가?</li><li><strong>재현성:</strong> 같은 설정을 두 번 돌려도 같은 결과가 나오는가?</li></ol>
+<p>결과는 rager 의 기본 저장 방식과 다음에 서비스로 만들 방식을 고르는 근거로 쓴다 (이 시험 뒤 케이스 2 를 위키 모드로 서비스화했다, 맨 아래 "추가" 참고). 다만 책 한 권 · 11문항으로 본 <strong>첫 비교</strong>다. 1문항이 9%p 이므로 작은 차이는 결론으로 삼지 않고, 평가셋을 늘려 다시 확인한다.</p>
+<h2 id="s23">전체 흐름</h2>
+<p>같은 책을 세 방식으로 저장하고(넣기), 같은 질문으로 물어서(조회), 같은 채점으로 견준다(평가). 세 방식이 다른 곳은 넣기와 조회뿐이고, 책 · 질문 · 채점은 같다. 그림은 넣기와 조회를 나눠 두 장으로 그렸다 (세 케이스를 같은 자리에 나란히 두어 견주기 쉽게).</p>
+<h3 id="s28">1. 넣기 — 같은 책을 세 방식으로 저장</h3>
+<figure><div class="scroll"><svg viewBox="0 0 1280 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rag3-ingest-title rag3-ingest-desc" style="min-width:1280px" id="flow-ingest-root">
+<title id="rag3-ingest-title">넣기: 같은 책을 세 방식으로 저장</title>
+<desc id="rag3-ingest-desc">LangGraph 가이드북 139쪽을 케이스 1은 조각과 목차 트리로, 케이스 2는 LLM 이 쓴 위키로, 케이스 3은 조각만으로 저장한다.</desc>
+<defs>
+      
+<marker id="flow-ingest-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="flow-ingest-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="flow-ingest-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="160" width="368" height="280" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+<text x="56" y="186" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">케이스 1 · 목차 그대로</text>
+<text x="56" y="204" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">langgraph-toc</text>
+<rect x="456" y="160" width="368" height="280" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+<text x="472" y="186" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">케이스 2 · 위키 + Agent</text>
+<text x="472" y="204" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">case2.py → langgraph-wiki</text>
+<rect x="872" y="160" width="368" height="280" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+<text x="888" y="186" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">케이스 3 · 임베딩만</text>
+<text x="888" y="204" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">langgraph-plain</text>
+<path d="M 570,104 V 124 Q 570,132 562,132 H 328 Q 320,132 320,140 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 640,104 V 132 Q 640,140 648,140 H 728 Q 736,140 736,148 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 710,104 V 116 Q 710,124 718,124 H 1144 Q 1152,124 1152,132 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 138,304 V 336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 310,304 V 336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 554,304 V 336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 726,304 V 336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<path d="M 1056,304 V 336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-ingest-arrow)"/>
+<rect x="500" y="40" width="280" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="500" y="40" width="280" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+<text x="640.0" y="68.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LangGraph 가이드북</text>
+<text x="640.0" y="86.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">139쪽 · 쪽마다 문서 1개</text>
+<rect x="56" y="208" width="336" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="56" y="208" width="336" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="224.0" y="234.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">조각 + 목차 트리 만들기</text>
+<text x="224.0" y="252.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">heading 기준 1500자로 쪼갬 · 겹침 150</text>
+<text x="224.0" y="270.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">임베딩 글 = 목차 경로 + 본문</text>
+<text x="224.0" y="288.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">목차 트리는 임베딩하지 않고 표로</text>
+<rect x="56" y="336" width="164" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="56" y="336" width="164" height="80" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+<text x="138.0" y="372.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Milvus</text>
+<text x="138.0" y="390.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">조각 · 벡터</text>
+<rect x="228" y="336" width="164" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="228" y="336" width="164" height="80" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+<text x="310.0" y="363.0" fill="#bf4520" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">PostgreSQL</text>
+<text x="310.0" y="381.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">doc_nodes 표</text>
+<text x="310.0" y="399.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">부모 · 순서 · 경로</text>
+<rect x="472" y="208" width="336" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="472" y="208" width="336" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="640.0" y="234.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LLM 이 위키를 씀</text>
+<text x="640.0" y="252.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">쪽마다 요약 · 핵심 개념 · 예시 질문</text>
+<text x="640.0" y="270.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">주제 index · 쪽 사이 연결</text>
+<text x="640.0" y="288.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">목차는 주지 않음</text>
+<rect x="472" y="336" width="164" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="472" y="336" width="164" height="80" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+<text x="554.0" y="372.0" fill="#bf4520" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">위키</text>
+<text x="554.0" y="390.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">페이지 139 · 주제 index</text>
+<rect x="644" y="336" width="164" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="644" y="336" width="164" height="80" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+<text x="726.0" y="372.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">원문</text>
+<text x="726.0" y="390.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">139쪽 그대로</text>
+<rect x="888" y="208" width="336" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="888" y="208" width="336" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1056.0" y="243.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">조각 + 임베딩</text>
+<text x="1056.0" y="261.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">heading 기준 1500자로 쪼갬 · 겹침 150</text>
+<text x="1056.0" y="279.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">임베딩 글 = 본문만</text>
+<rect x="888" y="336" width="336" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="888" y="336" width="336" height="80" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+<text x="1056.0" y="372.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Milvus</text>
+<text x="1056.0" y="390.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">조각 · 벡터</text>
+</svg>
+</div><figcaption>넣기: 같은 책을 세 방식으로 저장</figcaption></figure>
+<ul><li>케이스 1: 조각은 Milvus 에, 목차 트리는 PostgreSQL <code>doc_nodes</code> 표에 둔다. 목차 트리는 임베딩하지 않고, 조각을 임베딩할 때만 앞에 목차 경로 글자를 붙인다.</li><li>케이스 2: LLM 이 쪽마다 위키 페이지와 주제 index 를 쓴다. 원문도 그대로 둬서 Agent 가 필요할 때 읽는다.</li><li>케이스 3: 조각과 벡터만 둔다 (비교 기준).</li><li>강조(주황)한 두 저장소가 기본 방식(케이스 3)에 없는 부분이다.</li></ul>
+<h3 id="s37">2. 조회 · 평가 — 같은 질문, 같은 채점</h3>
+<figure><div class="scroll"><svg viewBox="0 0 1280 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rag3-query-title rag3-query-desc" style="min-width:1280px" id="flow-query-root">
+<title id="rag3-query-title">조회와 평가: 같은 질문 · 같은 채점</title>
+<desc id="rag3-query-desc">평가셋 11문항을 세 방식에 똑같이 묻고 같은 기준으로 채점한 결과, 케이스 2가 정답률이 가장 높지만 답변이 약 2배 느리다.</desc>
+<defs>
+      
+<marker id="flow-query-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="flow-query-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="flow-query-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="160" width="368" height="168" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+<text x="56" y="186" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">케이스 1 · 목차 그대로</text>
+<text x="56" y="204" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">langgraph-toc</text>
+<rect x="456" y="160" width="368" height="168" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+<text x="472" y="186" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">케이스 2 · 위키 + Agent</text>
+<text x="472" y="204" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">case2.py → langgraph-wiki</text>
+<rect x="872" y="160" width="368" height="168" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+<text x="888" y="186" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">케이스 3 · 임베딩만</text>
+<text x="888" y="204" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">langgraph-plain</text>
+<path d="M 570,104 V 124 Q 570,132 562,132 H 328 Q 320,132 320,140 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 640,104 V 132 Q 640,140 648,140 H 728 Q 736,140 736,148 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 710,104 V 116 Q 710,124 718,124 H 1144 Q 1152,124 1152,132 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 224,304 V 376" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 224,440 V 488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 640,304 V 376" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 640,440 V 488" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#flow-query-arrow-accent)"/>
+<path d="M 1056,304 V 376" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<path d="M 1056,440 V 488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flow-query-arrow)"/>
+<rect x="500" y="40" width="280" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="500" y="40" width="280" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+<text x="640.0" y="68.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">평가셋 v1 · 11문항</text>
+<text x="640.0" y="86.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">같은 질문을 세 방식에 그대로 보냄</text>
+<rect x="56" y="208" width="336" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="56" y="208" width="336" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="224.0" y="234.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">벡터 검색 → 목차로 넓히기</text>
+<text x="224.0" y="252.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">① 벡터 검색으로 조각 6개</text>
+<text x="224.0" y="270.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">② doc_nodes 로 부모 · 형제 · 자식 쪽 찾기</text>
+<text x="224.0" y="288.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">③ 그 쪽들의 조각 4개를 더해 답</text>
+<rect x="472" y="208" width="336" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="472" y="208" width="336" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="640.0" y="234.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Agent 가 골라 읽음</text>
+<text x="640.0" y="252.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">① index 에서 주제 · 페이지 고르기</text>
+<text x="640.0" y="270.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">② 위키 페이지 → 필요하면 원문</text>
+<text x="640.0" y="288.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">③ 답 (평균 4.6번 읽음)</text>
+<rect x="888" y="208" width="336" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="888" y="208" width="336" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1056.0" y="243.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">벡터 검색만</text>
+<text x="1056.0" y="261.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">① 벡터 검색으로 조각 6개</text>
+<text x="1056.0" y="279.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">② 그 조각으로 답</text>
+<rect x="40" y="376" width="1200" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="376" width="1200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="640.0" y="404.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">같은 채점</text>
+<text x="640.0" y="422.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정답률 (모범 답과 견줌 1 · 0.5 · 0)  ·  Hit · MRR (정답 쪽을 찾았나)  ·  근거성  ·  답변 시간</text>
+<rect x="56" y="488" width="336" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="56" y="488" width="336" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+<text x="224.0" y="516.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정답률 0.955 · 0.955</text>
+<text x="224.0" y="534.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Hit 1.0 · 답변 4.3초</text>
+<rect x="472" y="488" width="336" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="472" y="488" width="336" height="64" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+<text x="640.0" y="516.0" fill="#bf4520" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정답률 1.000 · 0.955</text>
+<text x="640.0" y="534.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Hit 0.9 · 답변 9.1초 (약 2배)</text>
+<rect x="888" y="488" width="336" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="888" y="488" width="336" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+<text x="1056.0" y="516.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정답률 0.818 · 0.818</text>
+<text x="1056.0" y="534.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Hit 1.0 · 답변 3.9초</text>
+</svg>
+</div><figcaption>조회와 평가: 같은 질문 · 같은 채점</figcaption></figure>
+<ul><li>평가셋 11문항을 세 방식에 똑같이 묻는다.</li><li>케이스 1 은 벡터 검색 뒤 목차 트리로 이웃 쪽 조각을 더 가져오고, 케이스 2 는 Agent 가 index · 위키 · 원문을 골라 읽고, 케이스 3 은 벡터 검색 결과만으로 답한다.</li><li>정답률은 2회 실행 결과, 답변 시간은 질문 1개 평균이다. 크게 보려면 <code>flow/flow-ingest.html</code> · <code>flow/flow-query.html</code> 을 브라우저로 연다 (그림 원본 생성: <code>flow/gen_flow.py</code>).</li></ul>
+<p>공통: 임베딩 OpenAI text-embedding-3-large · 벡터 DB Milvus · 답변 claude-sonnet-5-5 · 같은 서비스 지시문 (자세히는 아래 "케이스별 설정").</p>
+<p>조건: 조각 heading 1500/150, 임베딩 OpenAI text-embedding-3-large(3072), 벡터 DB Milvus, 근거 6개, 답변 claude-sonnet-5-5 (rager-agent), 채점 CORRECT_SYSTEM (1 / 0.5 / 0). 케이스 2 위키는 case2_instructions.md 그대로.</p>
+<h2 id="s50">케이스별 설정</h2>
+<p>세 케이스 모두 같은 책(위키독스 LangGraph 가이드북, scraper 클립 zip 139쪽)을 쪽마다 문서 1개로 넣었다.</p>
+<div class="scroll"><table><thead><tr><th>항목</th><th>케이스 1 목차</th><th>케이스 2 위키 + Agent</th><th>케이스 3 임베딩만</th></tr></thead><tbody><tr><td>어디서</td><td>rager 서비스 <code>langgraph-toc</code></td><td>rager 밖 <code>case2.py</code> (작업 폴더 <code>work/case2</code>)</td><td>rager 서비스 <code>langgraph-plain</code></td></tr><tr><td>저장</td><td>조각 + 임베딩 → Milvus, 목차 트리 → PostgreSQL <code>doc_nodes</code> 표 (문서마다 부모 · 깊이 · 순서 · 경로. 임베딩하지 않음)</td><td>위키(쪽마다 요약 · 핵심 개념 · 예시 질문) + 주제 index + 페이지 연결 + 원문</td><td>조각 + 임베딩</td></tr><tr><td>목차 정보</td><td>있음 (제목 번호로 복원, 깊이 1~4)</td><td>주지 않음 (제목의 목차 번호도 지움)</td><td>없음</td></tr><tr><td>조각</td><td>heading · 1500자 · 겹침 150 · 코드 블록 안 자름</td><td>(조회에 조각을 쓰지 않음)</td><td>heading · 1500자 · 겹침 150 · 코드 블록 안 자름</td></tr><tr><td>임베딩할 글 앞에 붙임 (<code>chunking.context</code>)</td><td>목차 경로 글자 (<code>path</code>, 예: "문서: 책 / 목차: Part 1 &gt; 1-3 &gt; 1-3-2"). 저장하는 본문은 그대로, 벡터만 이 글로 만듦</td><td>-</td><td>없음 (<code>none</code>)</td></tr><tr><td>임베딩 · 벡터 DB</td><td>OpenAI text-embedding-3-large (3072차원) · Milvus, 1601조각</td><td>-</td><td>OpenAI text-embedding-3-large (3072차원) · Milvus, 1601조각</td></tr><tr><td>조회 단계</td><td>벡터 검색 → 목차로 넓히기(toc_expand: add 4 · pool 60 · 부모 · 형제 · 자식) → 답</td><td>조회 Agent: read_index → read_page → read_source 를 스스로 골라 읽고 답</td><td>벡터 검색 → 답</td></tr><tr><td>근거</td><td>상위 6조각 + 목차로 최대 4조각, 근거 글자 예산 20000</td><td>Agent 가 읽은 위키 페이지 · 원문 (원문 1쪽 최대 40000자)</td><td>상위 6조각 (후보 30), 근거 글자 예산 20000</td></tr><tr><td>대화 기록</td><td>쓰지 않음</td><td>쓰지 않음</td><td>쓰지 않음</td></tr><tr><td>답변 모델</td><td>claude-sonnet-5-5 (rager-agent <code>/complete</code>, effort low)</td><td>claude-sonnet-5-5 (Claude Agent SDK, effort low, 최대 16차례)</td><td>claude-sonnet-5-5 (rager-agent <code>/complete</code>, effort low)</td></tr><tr><td>답변 지시</td><td>서비스 지시문(아래) + rager 답변 규칙(ANSWER_RULES: 근거만 · [n] 출처)</td><td>서비스 지시문(아래) + case2.py 조회 지침(ASK_SYSTEM: 도구 3개 · 읽은 것만 · [[쪽]] 출처)</td><td>케이스 1 과 같음</td></tr><tr><td>위키 만들기</td><td>-</td><td>claude-sonnet-5-5 (rager-agent), 지침 case2_instructions.md (sha256 b8c03e8e818b), 2026-12-12 06:03, 139쪽 · 주제 21개</td><td>-</td></tr><tr><td>응답 캐시</td><td>끔</td><td>-</td><td>끔</td></tr><tr><td>평가셋</td><td><code>langgraph-toc</code> 평가셋 15 (v1)</td><td>같은 평가셋 15 를 API 로 읽어 씀</td><td><code>langgraph-plain</code> 평가셋 16 (v1, 같은 11문항)</td></tr><tr><td>실행</td><td>평가 실행 #16 · #18 (답변까지)</td><td><code>work/case2/runs/eval-20261212-153207.json</code> · <code>-153420.json</code></td><td>평가 실행 #17 · #19 (답변까지)</td></tr></tbody></table></div>
+<p>서비스 지시문 (세 케이스 같음): "당신은 LangGraph 가이드북을 바탕으로 개발자의 질문에 답하는 도우미입니다. 쉬운 한국어로 답하고, 코드 · 함수 · 클래스 이름은 문서에 적힌 그대로 씁니다."</p>
+<h2 id="s74">평가셋 (v1, 11문항)</h2>
+<p>원본: <code>experiments/rag3/evalset.json</code>. 세 케이스가 같은 문항을 쓴다. 쪽 번호는 책 목차 순서(001~139)다.</p>
+<ul><li><strong>정답 쪽</strong>: 이 쪽을 찾았는지로 Hit · Recall · MRR 을 센다.</li><li><strong>부분 정답 쪽</strong>: 답의 일부가 들어 있는 쪽. 기록만 하고 점수에는 넣지 않는다.</li><li><strong>모범 답</strong>: 정답률 채점(LLM 판정)의 기준. 11번은 "책에 없다"고 답해야 정답이다.</li></ul>
+<div class="scroll"><table><thead><tr><th>#</th><th>유형</th><th>질문</th><th>정답 쪽</th><th>부분 정답 쪽</th><th>모범 답</th></tr></thead><tbody><tr><td>1</td><td>사실</td><td>Send와 Command는 어떻게 다른가?</td><td>031 Send API - 동적 병렬 실행</td><td>030 Command를 활용한 고급 흐름 제어</td><td>Send는 조건부 엣지 함수에서 반환해요. 분기마다 다른 상태로 병렬 실행돼요. Command는 노드에서 반환하고, 라우팅과 상태 업데이트를 같이 해요. 경로는 하나만 가요.</td></tr><tr><td>2</td><td>바꿔 말하기</td><td>그래프 밖으로는 최종 답만 내보내고 중간 계산값은 숨기고 싶어</td><td>018 Private State - 노드 간 비공개 데이터</td><td>015 상태 스키마 설계</td><td>input_schema와 output_schema를 지정해요. 내부 OverallState 필드는 출력에서 빠져요.</td></tr><tr><td>3</td><td>사실</td><td>interrupt()를 try/except로 감싸면 왜 안 되나?</td><td>093 Rules of Interrupts - 인터럽트 사용 규칙</td><td>090 고급 패턴과 Interrupt 규칙</td><td>interrupt가 GraphInterrupt 예외로 중단을 알리는데, except Exception이 이걸 잡아버려요.</td></tr><tr><td>4</td><td>사실</td><td>한 노드에서 interrupt를 여러 번 부를 때 조건에 따라 건너뛰면 어떤 문제가 생기나?</td><td>093 Rules of Interrupts - 인터럽트 사용 규칙</td><td>090 고급 패턴과 Interrupt 규칙</td><td>resume 값이 순서(인덱스)로 매칭돼서 엉뚱한 interrupt에 값이 들어가요.</td></tr><tr><td>5</td><td>코드 의도</td><td>스트리밍하면서 노드 시작과 완료 이벤트를 모두 보고 싶어</td><td>050 스트리밍 개요와 stream_mode</td><td>—</td><td>stream_mode="debug"를 써요. type 값은 task와 task_result예요.</td></tr><tr><td>6</td><td>여러 정보 조합</td><td>Durable Execution 사용 조건과 프로덕션 권장 체크포인터는?</td><td>044 Durable Execution - 견고한 실행</td><td>038 체크포인터 종류별 활용법<br>042 PostgresSaver</td><td>체크포인터, thread_id, 비결정적 작업의 @task 래핑이 필요해요. 프로덕션에서는 PostgresSaver를 권장해요.</td></tr><tr><td>7</td><td>버전</td><td>책대로 StateGraph(input=…, output=…)를 쓰니 지원 중단 경고가 떠</td><td>139 실습 코드 업데이트 노트</td><td>018 Private State - 노드 간 비공개 데이터<br>015 상태 스키마 설계</td><td>input_schema=, output_schema=로 바꿔요. 기준은 langgraph 1.2.22예요.</td></tr><tr><td>8</td><td>버전</td><td>init_chat_model("google-genai:…")에서 ValueError가 나</td><td>139 실습 코드 업데이트 노트</td><td>010 다양한 LLM 모델 활용 방법 (Anthropic Claude, Google Gemini)</td><td>접두사를 google_genai:(밑줄)로 써야 해요.</td></tr><tr><td>9</td><td>수치</td><td>Graph API에서 Functional API로 옮기기 적합한 노드 수 기준은?</td><td>059 Graph API와의 비교 및 마이그레이션</td><td>—</td><td>노드가 3개 미만일 때예요.</td></tr><tr><td>10</td><td>오류 해결</td><td>Handoffs에서 도구가 Command로 상태를 바꿀 때 "Expected to have a matching ToolMessage" 오류가 나</td><td>122 Handoffs 패턴</td><td>—</td><td>tool_call_id로 응답하는 ToolMessage를 messages에 함께 넣어야 해요.</td></tr><tr><td>11</td><td>답 없음</td><td>이 책에서 Milvus를 벡터스토어로 연결하는 방법은?</td><td>—</td><td>—</td><td>책에서는 Milvus를 다루지 않아요(실습은 Chroma 기준). 모른다고 답하면 정답이에요.</td></tr></tbody></table></div>
+<p>유형별: 사실 3 · 버전 2 · 바꿔 말하기 1 · 코드 의도 1 · 여러 정보 조합 1 · 수치 1 · 오류 해결 1 · 답 없음 1</p>
+<h2 id="s97">결과</h2>
+<div class="scroll"><table><thead><tr><th></th><th>케이스 1 목차 (<code>langgraph-toc</code>)</th><th>케이스 2 위키 + Agent</th><th>케이스 3 임베딩만 (<code>langgraph-plain</code>)</th></tr></thead><tbody><tr><td>정답률 (1회 / 2회)</td><td>0.955 / 0.955</td><td>1.000 / 0.955</td><td>0.818 / 0.818</td></tr><tr><td>정답 쪽 찾음 (Hit)</td><td>1.0</td><td>0.9 (8번: 부분 정답 쪽만 읽고 맞힘)</td><td>1.0</td></tr><tr><td>정답 쪽 순위 (MRR)</td><td>0.88</td><td>-</td><td>0.70</td></tr><tr><td>근거성</td><td>0.97</td><td>재지 않음</td><td>0.99</td></tr><tr><td>답변 시간 (질문 1개)</td><td>4.3초</td><td>9.1초 (Agent 약 4.8턴)</td><td>3.9초</td></tr><tr><td>읽은 양 (질문 1개)</td><td>5.1쪽 · 9.5조각 · 5,489자</td><td>1.9쪽 + index</td><td>3.7쪽 · 6조각 · 2,868자</td></tr></tbody></table></div>
+<ul><li>답변 시간: 케이스 1·3 은 평가와 따로 /admin/tenants/&lt;slug&gt;/ask 로 11문항을 재었다 (평가 기록의 ms 는 채점 호출 2번이 들어 있어 쓰지 않음)</li><li>케이스 2 토큰: 질문당 출력 약 800, 입력 약 2.8만 (대부분 캐시)</li></ul>
+<h2 id="s111">문항별 차이</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>유형</th><th>케이스 1</th><th>케이스 2</th><th>케이스 3</th><th>메모</th></tr></thead><tbody><tr><td>2</td><td>바꿔 말하기</td><td>1</td><td>1</td><td><strong>0</strong></td><td>3: 맞는 쪽(018)은 찾았지만 output_schema 조각이 빠져 PrivateState 로 답함</td></tr><tr><td>5</td><td>코드 의도</td><td>1</td><td>1</td><td><strong>0</strong></td><td>3: 맞는 쪽(050, 3등)은 찾았지만 debug 모드 조각이 빠져 "문서에 없다"</td></tr><tr><td>8</td><td>버전</td><td>1</td><td>1 (못 찾음 판정)</td><td>1</td><td>2: 정답 쪽 139 대신 부분 정답 쪽 010 을 읽고 맞힘</td></tr><tr><td>9</td><td>수치</td><td><strong>0.5</strong></td><td>1 / <strong>0.5</strong></td><td>1</td><td>원문이 "3개 미만"(분석)과 "3개 이하"(체크리스트)를 섞어 씀 → 둘 다 말한 답이 0.5</td></tr></tbody></table></div>
+<p>나머지 7문항은 세 케이스 모두 2회 다 정답.</p>
+<h2 id="s122">해석</h2>
+<ul><li>케이스 3 의 실패는 "쪽은 찾았는데 답이 든 조각을 못 가져옴". 케이스 1 은 목차로 넓히기로 같은 쪽 · 이웃 쪽 조각을 더 가져와 (근거 글자 약 2배) 이 두 문항을 맞힘.</li><li>케이스 2 가 정답률은 가장 높지만 답변이 2배 이상 느리고 입력 토큰이 많다.</li><li>쪽 단위 Hit 는 케이스 1·3 모두 1.0 이라 이 평가셋으로는 검색 차이가 순위(MRR)와 정답률에서만 드러난다.</li><li>같은 설정 2회 결과가 거의 같다 (케이스 2 의 9번만 흔들림).</li></ul>
+<h2 id="s128">평가셋 손볼 점</h2>
+<ul><li>9번 모범 답: 원문이 기준을 두 가지로 적으므로 "3개 미만(체크리스트는 3개 이하)" 로 고치거나 문항 교체</li><li>8번 같은 문항은 부분 정답 쪽만으로도 답이 되므로, Hit 를 "주 정답 또는 부분 정답" 으로 세는 방식 검토</li><li>11문항은 1문항 = 9%p. 차이를 믿으려면 30문항 이상 권장</li></ul>
+<h2 id="s133">추가 (2026-12-13): 케이스 2 를 rager 서비스로 옮겨 다시 잼</h2>
+<p>케이스 2 를 rager 의 RAG 방식 <code>wiki</code>(위키 + Agent)로 넣고 (설계: <code>docs/superpowers/specs/2026-12-13-wiki-agent-mode-design.md</code>), 스크립트와 같은 지침(v1)으로 위키를 다시 만들어 같은 평가셋을 2번 돌렸다. 옮기기가 맞게 되었는지 보는 기준점이다.</p>
+<div class="scroll"><table><thead><tr><th>항목</th><th>케이스 2 (서비스 <code>langgraph-wiki</code>)</th></tr></thead><tbody><tr><td>저장</td><td>같은 책 139쪽, 목차 정보 없음. 조각 · 임베딩도 다른 케이스와 같게 함 (heading 1500/150, context none, OpenAI 3-large · Milvus, 1601조각 - <code>/search</code> 용)</td></tr><tr><td>위키</td><td>위키 #1 = 페이지 지침 v1 · index 지침 v1 (= case2_instructions.md 1단계 · 2단계), claude-sonnet-5-5 (rager-agent), 동시 3, 539초, 139쪽 · 주제 20개</td></tr><tr><td>조회</td><td>rager-agent <code>/agent</code> (Claude Agent SDK, effort low, 최대 16차례), Query 지침 v1 (= case2.py ASK_SYSTEM 규칙), 도구 read_index · read_page · read_source (원문 1쪽 최대 40000자)</td></tr><tr><td>답변 지시</td><td>서비스 지시문(위와 같음) + Query 지침 v1</td></tr><tr><td>평가</td><td>평가셋 17 (v1 11문항, 평가셋 15 와 같은 문항), 실행 #20 · #21, 답변까지 (근거성 = Agent 가 읽은 위키 페이지 · 원문 60000자까지로 채점)</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th></th><th>스크립트 (12-12)</th><th>서비스 #20</th><th>서비스 #21</th></tr></thead><tbody><tr><td>정답률</td><td>1.000 / 0.955</td><td>1.000</td><td>0.955</td></tr><tr><td>정답 쪽 찾음 (Hit)</td><td>0.9</td><td>1.0</td><td>1.0</td></tr><tr><td>정답 쪽 순위 (MRR, 읽은 순서)</td><td>-</td><td>0.85</td><td>0.85</td></tr><tr><td>근거성</td><td>재지 않음</td><td>1.00</td><td>0.99</td></tr><tr><td>답변 시간 (Agent 만, 채점 뺌)</td><td>9.1초</td><td>8.3초</td><td>8.4초</td></tr><tr><td>Agent 차례 · 읽은 쪽</td><td>4.8 · 1.9</td><td>4.6 · 1.9</td><td>4.5 · 1.8</td></tr></tbody></table></div>
+<ul><li>정답률 · 차례 · 읽은 쪽 · 시간이 스크립트와 거의 같다 → 서비스로 옮기기 성공. 흔들린 것은 이번에도 9번(수치, "3개 미만/이하") 하나</li><li>8번(버전): 이번에는 두 번 다 정답 쪽 139(실습 코드 업데이트 노트)를 읽어 Hit 1.0</li><li>11번(답 없음): 관련 주제 쪽을 3개 읽고 "찾지 못했습니다" → 정답</li><li>이제 위키 탭에서 지침을 v2, v3… 로 바꿔 가며 같은 평가셋으로 견줄 수 있다 (평가 실행 때 위키 · Query 버전 선택)</li></ul>
+</div>
+
+</body></html>

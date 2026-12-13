@@ -9,4 +9,4 @@
 
 ## 시험 결과
 
-- [RAG 세 방식 시험 결과 (2026-12-12)](docs/wiki-rag/eval/results-2026-12-12.md)
+- [RAG 세 방식 시험 결과 (2026-12-12)](docs/wiki-rag/eval/results-2026-12-12.md) · [그림 포함 HTML](docs/wiki-rag/eval/results-2026-12-12.html)
