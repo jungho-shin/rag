@@ -6,6 +6,7 @@
 
 - [장애 분석 에이전트](docs/incident-agent/README.md)
 - 사내 위키 RAG 흐름도 (Obsidian + Agent / 수동 Index + Milvus): [wiki-rag-flow.png](docs/wiki-rag/images/wiki-rag-flow.png)
+- 사내 DM 대화 RAG 구조 (넣을 때 이슈별 정리 / 물을 때 골라 찾기): [dm-rag-overview.png](docs/dm-rag/images/dm-rag-overview.png) · [dm-rag-slide.png](docs/dm-rag/images/dm-rag-slide.png)
 
 ## 시험 결과
 
