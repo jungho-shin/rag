@@ -23,7 +23,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 <main id="report">
 <header>
 <h1>AI 일일 보고</h1>
-<div class="date">2026년 12월 15일 화요일 · 첫 호 (공개용)</div>
+<div class="date">2026년 12월 15일 화요일 · 첫 호, 오후 갱신본 (공개용)</div>
 <div class="controls">
 <button class="primary" id="listen" type="button">🔊 듣기</button>
 <button id="stop" type="button">정지</button>
@@ -35,6 +35,8 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 <h2>메일 요약</h2>
 <p class="note">최근 메일 중 공개 가능한 AI·개발 뉴스레터만 골라 요약했습니다. 개인 메일과 보안·인증 메일은 제외했습니다.</p>
 <ul>
+<li><strong>NVIDIA — CUDA 13.5 소식</strong> (12월 15일) — CUDA 팀 라이브스트림 다시보기, CUDA 13.5의 새 기능, SC26 특별 강연, CV-CUDA v0.19.0을 안내합니다.
+<div class="benefit">GPU 개발 환경을 최신으로 유지하고 새 CUDA 기능이 자기 작업에 쓸모 있는지 확인할 수 있습니다.</div></li>
 <li><strong>Apple Developer — 에이전틱 코딩 실습(1편)</strong> (12월 15일) — 새로운 에이전틱 코딩 동영상 시리즈와 올해 App Store 어워드 수상작, Mac 터치 기능 그룹 랩 소식을 전합니다.
 <div class="benefit">Apple 플랫폼에서 AI 코딩 도구를 어떻게 쓰는지 공식 자료로 확인할 수 있습니다.</div></li>
 <li><strong>인프런 뉴런레터 — AI가 코드 짜는 시대, 어떤 깊이를 더할까</strong> (12월 14일) — 빅테크 엔지니어들의 AI 에이전트 활용, AI가 짠 설계에서 필요한 것만 가려내는 법, 검증(Verification) 중심 개발을 다룹니다. 핵심은 “AI가 코드를 만들어 줘도 판단은 직접 해야 한다”는 것입니다.
@@ -47,11 +49,17 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 <section>
 <h2>AI 주요 소식</h2>
 <ul>
-<li><strong><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977912">‘모두의 AI’ 오늘 출범</a></strong> — SKT·카카오·KT가 참여해 전화·문자·메신저·TV로도 AI를 쓸 수 있게 하고, KTX 예매·증명서 발급·문서 편집 같은 일상 업무까지 지원합니다.
+<li><strong><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977912">‘모두의 AI’ 오늘 출범</a></strong> — SK텔레콤·카카오·KT 3개 컨소시엄이 참여해 앱·전화·웹·TV로 AI를 쓸 수 있게 하고, KTX 예매·증명서 발급 같은 일상 업무까지 맡길 수 있습니다. 범용 챗봇과 공공 서비스는 이용량 제한 없이 무료이고, 민간 특화 서비스의 유료화 가능성은 열려 있습니다.
 <div class="benefit">앱 설치 없이 익숙한 채널로 AI를 써볼 수 있어, 가족에게 소개하기 좋습니다.</div></li>
-<li><strong><a href="https://aiaxnow.com/briefing/2026-12-15">OpenAI, ChatGPT macOS 앱에 컴퓨터 제어 ‘Skydive’ 공개</a></strong> — 앱 클릭·파일 편집·브라우저 작업을 직접 수행하는 인터페이스로 소개됐습니다.
+<li><strong><a href="https://aiaxnow.com/briefing/2026-12-15">OpenAI, ChatGPT macOS 앱에 컴퓨터 제어 ‘Skydive’ 공개</a></strong> — GPT-6.1 Terra 기반으로 실시간 화면을 보며 앱 클릭·파일 편집·브라우저 작업을 수행하고, 이전 기능 대비 17배 속도를 주장합니다. 별도 ‘Work’ 모드는 일반 채팅에 통합됐습니다.
 <div class="benefit">챗봇이 답만 하는 단계에서 실제 작업을 대신하는 에이전트로 넘어가는 흐름을 확인할 수 있습니다.</div></li>
-<li><strong><a href="https://aiaxnow.com/briefing/2026-12-15">네이버, NeurIPS 2026 논문 8편 채택</a></strong> — LLM과 안전성 등 연구 성과가 세계 3대 AI 학회 중 하나로 꼽히는 뉴립스에서 인정받았다는 소식입니다.
+<li><strong><a href="https://aiaxnow.com/briefing/2026-12-15">구글, 개인용 제미나이 에이전트 무료 공개</a></strong> — 이메일과 일정을 분석해 할 일을 먼저 제안하고, 가격 추적과 전화 견적 비교까지 한다는 보도가 나왔습니다. 한국이 우선 제공 대상에 포함됐다고 전해집니다.
+<div class="benefit">시키기 전에 먼저 챙기는 비서형 AI를 일상 업무에 붙여볼 수 있습니다.</div></li>
+<li><strong><a href="http://lameld.github.io/ai-briefing/2026-12-15/">DeepSeek, V4.1 Flash 1214 가중치 MIT 라이선스 공개</a></strong> — 웹·앱·API 기본 모델을 바로 교체했고 가격(100만 토큰당 입력 0.3달러·출력 1.2달러)은 그대로입니다. 컴퓨터 제어와 동시 도구 호출이 강화됐다고 합니다.
+<div class="benefit">저렴한 오픈웨이트 모델을 직접 내려받아 에이전트 작업에 붙여볼 수 있습니다.</div></li>
+<li><strong><a href="https://ckarch.kr/daily-briefing/ai-tech-briefing-2026-12-15/">앤트로픽, 한국·일본 Claude 리셀러 프로그램 시작</a></strong> — 12월 15일 한국과 일본 파트너사 9곳과 ‘Claude 파트너 네트워크’ 리셀러 프로그램을 처음 시작한다고 밝혔습니다.
+<div class="benefit">국내 기업이 Claude를 도입할 때 공식 파트너 경로가 생겼는지 확인할 수 있습니다.</div></li>
+<li><strong><a href="https://aiaxnow.com/briefing/2026-12-15">네이버, NeurIPS 2026 논문 8편 채택</a></strong> — LLM 4편, 머신러닝 1편, AI 안전성 1편, 컴퓨터 비전 2편이 세계 3대 AI 학회 중 하나로 꼽히는 뉴립스에 채택됐습니다.
 <div class="benefit">국내 모델·연구의 방향을 가늠하는 참고 자료가 됩니다.</div></li>
 </ul>
 </section>
@@ -59,23 +67,25 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 <section>
 <h2>X에서 뜨는 AI</h2>
 <ul>
-<li><strong><a href="https://ailetter.ai.kr/en/trends">GPT-6.3 Astra와 ChatGPT Pro 나눔 화제</a></strong> — Astra 출시 뒤 코딩·3D·창작 실험용 Pro 이용권 나눔이 X에서 크게 회자됐습니다.
+<li><strong><a href="https://grokguide.jp/en/news/x/">Skydive, Codex에서도 실시간 컴퓨터 제어</a></strong> — 12월 15일 X 집계에서 OpenAI Developers가 Skydive가 Codex에서도 동작한다고 알린 게시물이 화제였습니다. Claude의 홈 화면 위젯, NVIDIA cuOpt 스킬, DeepSeek V4.1-Flash-1214 소식도 함께 회자됐습니다.
+<div class="benefit">코딩 에이전트가 화면을 직접 조작하는 기능이 어디까지 왔는지 빠르게 파악할 수 있습니다.</div></li>
+<li><strong><a href="https://ytliublog.cn/ai-builders/2026-12-14">GPT-6.3 Astra 실험이 X를 채움</a></strong> — 12월 14일 집계에서 Astra가 X의 중심이었습니다. Pro 이용권 나눔, 지속 모드로 코드베이스를 다시 쓰는 비교 실험, 브라우저 실시간 3D 장면 생성 같은 시연이 회자됐습니다.
 <div class="benefit">새 모델의 실제 사용 후기와 한계가 가장 빨리 모이는 곳이라, 도입 전 반응을 살피기 좋습니다.</div></li>
-<li><strong><a href="https://ailetter.ai.kr/en/trends">DeepSeek-V4.1-Flash-1214 공개</a></strong> — 에이전트 능력과 작업 완료 속도를 높였다는 발표가 높은 관심을 받았습니다.
-<div class="benefit">저비용 모델로 에이전트 작업을 돌릴 때 비교 후보가 됩니다.</div></li>
-<li><strong><a href="https://ailetter.ai.kr/en/trends">“소프트웨어는 소모품, 취향이 해자” 논쟁</a></strong> — AI가 코드를 싸게 만들수록 제품의 차별점은 취향과 판단이라는 주장이 개발자들 사이에서 논쟁을 일으켰습니다.
-<div class="benefit">무엇을 만들지 고르는 감각이 왜 더 중요해지는지 생각해볼 계기가 됩니다.</div></li>
+<li><strong><a href="https://trends.motherflames.com/2026-12-15-sumobizitorendo/">DeepSeek V4.1 Flash의 가성비 화제</a></strong> — 최근 24시간 X 게시물 집계(12월 15일)에서, 영상 제작 비용이 GPT 약 12.2달러 대 DeepSeek 약 0.41달러였다는 사례처럼 저비용 고성능 주장이 주목받았습니다.
+<div class="benefit">저비용 모델로 에이전트 작업을 돌릴 때 비교 후보가 됩니다. 다만 게시물 주장은 독립 검증 전으로 봐야 합니다.</div></li>
+<li><strong><a href="https://trends.motherflames.com/2026-12-15-sumobizitorendo/">“답을 팔지 말고 일의 자리를 차지하라”</a></strong> — 법무 부서가 없는 회사를 겨냥해 계약서 작성부터 보관·기한 관리까지 업무 흐름 전체를 맡는 AI 에이전트 사업 사례가 화제가 됐습니다.
+<div class="benefit">챗봇 기능 하나보다 업무 흐름 전체를 맡는 서비스가 왜 해지되기 어려운지 생각해볼 계기가 됩니다.</div></li>
 </ul>
-<p class="note">X 화제는 집계 페이지 기준이며, 게시물 내용은 검증된 사실과 구분해서 봐야 합니다.</p>
+<p class="note">X 화제는 12월 14~15일 집계 페이지(12월 15일 오후 재확인) 기준이며, 게시물 내용은 검증된 사실과 구분해서 봐야 합니다.</p>
 </section>
 
 <section>
 <h2>오픈웨이트 LLM 랭킹</h2>
-<p class="note">BenchLeader 오픈웨이트 순위, 2026-12-14 기준 점수입니다. 순위는 평가 방식마다 다릅니다.</p>
+<p class="note">BenchLeader 오픈웨이트 순위, 2026-12-15 기준 BenchLeader Index 점수입니다(자격 모델 197개). 순위는 평가 방식마다 다릅니다.</p>
 <ol>
 <li><strong>Kimi K3.1 Pro</strong> (Moonshot AI) · 71.4 — 현재 목록 1위.
 <div class="benefit">공개 모델 중 최고 성능이 필요할 때 첫 비교 대상입니다.</div></li>
-<li><strong>Hy4</strong> (Tencent) · 67.0 — 2위.
+<li><strong>Hy4</strong> (Tencent) · 67.1 — 2위.
 <div class="benefit">1위와의 성능·비용 차이를 비교해 가성비를 판단할 수 있습니다.</div></li>
 <li><strong>DeepSeek V4.1 Flash 1017 (max)</strong> · 66.1 — 3위.
 <div class="benefit">빠르고 저렴한 에이전트 작업용 후보로 살펴보기 좋습니다.</div></li>
@@ -89,25 +99,25 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 
 <section>
 <h2>GitHub 랭킹</h2>
-<p class="note">2026-12-14 기준, 하루 동안 별이 많이 늘어난 AI 저장소 중심입니다.</p>
+<p class="note">GitHub Trending 2026-12-15 스냅샷(05:01 UTC 집계)에서 AI 관련 저장소를 추리고, 그날 늘어난 별이 확인되는 항목은 함께 적었습니다.</p>
 <ol>
-<li><strong>DietrichGebert/ponytail</strong> · 하루 +1,323 — “안 쓴 코드가 가장 좋은 코드”라는 철학으로 에이전트의 과잉 설계를 줄이는 프로젝트.
-<div class="benefit">AI가 코드를 너무 많이 만드는 문제를 줄이는 데 도움이 됩니다.</div></li>
-<li><strong>mksglu/context-mode</strong> · 하루 +1,067 — 긴 도구 출력을 컨텍스트 밖에 두고 검색하게 해 토큰 낭비를 줄이는 플러그인.
+<li><strong>mksglu/context-mode</strong> · 하루 +1,527 — 긴 도구 출력을 컨텍스트 밖에 두고 SQLite 검색으로 찾아 쓰게 해 토큰 낭비를 줄이는 로컬 플러그인.
 <div class="benefit">긴 작업에서 비용과 컨텍스트 부족을 함께 줄일 수 있습니다.</div></li>
-<li><strong>cloudflare/security-audit-skill</strong> · 하루 +835 — 단계별 보안 감사와 검증 가능한 결과를 내는 에이전트 스킬.
-<div class="benefit">배포 전 보안 점검을 반복 가능한 절차로 만들 수 있습니다.</div></li>
-<li><strong>koala73/worldmonitor</strong> · 하루 +606 — 지정학·시장·물류 상황을 실시간으로 보는 오픈소스 대시보드와 MCP 서버.
-<div class="benefit">뉴스를 한 화면에서 모니터링하는 개인 상황판을 만들 수 있습니다.</div></li>
-<li><strong>NousResearch/hermes-agent</strong> · 하루 +342 — 적응형 개인 에이전트 프로젝트.
+<li><strong>heygen-com/hyperframes</strong> · 하루 +1,514 — HTML을 써서 MP4 영상으로 렌더링하는 오픈소스 AI 영상 편집 도구. Claude Code·Codex로 영상을 고칠 수 있습니다.
+<div class="benefit">코드로 영상을 만들면 수정과 재렌더링을 자동화하기 쉽습니다.</div></li>
+<li><strong>KeygraphHQ/shannon</strong> · 하루 +673 — 소스 코드를 읽어 공격 표면을 파악하고 실제 익스플로잇으로 취약점을 검증하는 AI 침투 테스트 에이전트.
+<div class="benefit">배포 전에 취약점을 실제로 재현해 확인하는 절차를 만들 수 있습니다.</div></li>
+<li><strong>NousResearch/hermes-agent</strong> · 하루 +671 — 사용자와 함께 성장하는 개인 에이전트 프로젝트.
 <div class="benefit">개인 에이전트 구조를 공부하거나 비교할 때 참고가 됩니다.</div></li>
+<li><strong>AlexsJones/llmfit</strong> · 하루 +547 — 수백 개 모델 중 내 하드웨어에서 돌아가는 모델을 한 번의 명령으로 찾아주는 도구.
+<div class="benefit">로컬 LLM을 고를 때 사양에 맞는 후보를 빠르게 좁힐 수 있습니다.</div></li>
 </ol>
-<p><a href="https://jhparmar.medium.com/the-context-skills-era-todays-top-trending-github-ai-repos-linkedin-engineering-highlights-a128337aa4b8">집계 글 보기</a></p>
+<p><a href="https://www.trendsmcp.ai/trending/github-trending-december-15-2026">집계 원본 보기</a> · <a href="https://blog.jeacsonsnake.com/en/Scheduled_Automatic_AI_Industry_Analysis_Report/daily/2026_12_15.html">별 증가량 출처</a></p>
 </section>
 
 <section>
 <h2>Claude Code 스킬 랭킹</h2>
-<p class="note">GitHub 별 총합 기준, 2026-12-13 집계입니다. 별은 품질이 아니라 관심의 지표이니 설치 전 내용을 읽어보세요.</p>
+<p class="note">GitHub 별 총합 기준, 2026-12-13 집계입니다(SKILL.md가 있고 최근 커밋·라이선스 검사를 통과한 저장소 대상). 별은 품질이 아니라 관심의 지표이니 설치 전 내용을 읽어보세요.</p>
 <ol>
 <li><strong>mattpocock/skills</strong> · 345,765 — 작고 조합 가능한 일상 엔지니어링 스킬 모음.
 <div class="benefit">필요한 것만 골라 자기 작업 방식에 맞추기 쉽습니다.</div></li>
