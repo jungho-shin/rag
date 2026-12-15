@@ -17,10 +17,12 @@ h2{margin:0 0 14px;font-size:1.3rem}ol,ul{margin:0;padding-left:1.3em}li{margin:
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .benefit{color:var(--muted)}.benefit::before{content:"쓰면 좋은 점 · ";font-weight:600}
 .note{color:var(--muted);font-size:.95rem}footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+.datenav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}.datenav a,.datenav span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem}.datenav span{color:var(--muted);opacity:.6}.datenav .home{font-weight:600}
 </style>
 </head>
 <body>
 <main id="report">
+<nav class="datenav" aria-label="날짜 이동"><span>← 이전 날짜 없음</span><a class="home" href="./index.html">목록</a><a href="./2026-12-16.html">12월 16일 →</a></nav>
 <header>
 <h1>AI 일일 보고</h1>
 <div class="date">2026년 12월 15일 화요일 · 첫 호, 오후 갱신본 (공개용)</div>
@@ -133,6 +135,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 <p><a href="https://github.com/selan-ai/top-claude-code-skills">전체 랭킹 보기</a></p>
 </section>
 
+<nav class="datenav" aria-label="날짜 이동"><span>← 이전 날짜 없음</span><a class="home" href="./index.html">목록</a><a href="./2026-12-16.html">12월 16일 →</a></nav>
 <footer>공개 자료만으로 만들었습니다. 각 항목의 날짜와 집계 기준을 함께 적었으니, 링크에서 원문을 확인하세요.</footer>
 </main>
 <script>
@@ -140,7 +143,7 @@ const synth = window.speechSynthesis;
 function speakReport(){
   if(!synth){ alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.'); return; }
   synth.cancel();
-  const text = document.getElementById('report').innerText.replace(/🔊|정지/g,'');
+  const clone = document.getElementById('report').cloneNode(true); clone.querySelectorAll('.datenav').forEach(n=>n.remove()); const text = clone.innerText.replace(/🔊|정지/g,'');
   const chunks = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
   chunks.forEach(chunk=>{
     const u = new SpeechSynthesisUtterance(chunk.trim());
