@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 일일 보고 · 2026-12-17</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f5f0;--card:#fff;--text:#1d1b16;--muted:#6b665c;--line:#e4ded2;--accent:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#211e1a;--text:#f2ede4;--muted:#b3aa9c;--line:#37322b;--accent:#f0b269}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+header{margin-bottom:28px}h1{font-size:2rem;margin:0 0 6px}.date{color:var(--muted)}
+.controls{display:flex;gap:10px;margin:18px 0}button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+h2{margin:0 0 14px;font-size:1.3rem}ol,ul{margin:0;padding-left:1.3em}li{margin:0 0 16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.benefit{color:var(--muted)}.benefit::before{content:"쓰면 좋은 점 · ";font-weight:600}
+.note{color:var(--muted);font-size:.95rem}footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+.datenav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}.datenav a,.datenav span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem}.datenav span{color:var(--muted);opacity:.6}.datenav .home{font-weight:600}
+</style>
+</head>
+<body>
+<main id="report">
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-16.html">← 12월 16일</a><a class="home" href="./index.html">목록</a><span>다음 날짜 없음 →</span></nav>
+<header>
+<h1>AI 일일 보고</h1>
+<div class="date">2026년 12월 17일 목요일 (공개용)</div>
+<div class="controls">
+<button class="primary" id="listen" type="button">🔊 듣기</button>
+<button id="stop" type="button">정지</button>
+</div>
+<p class="note">항목마다 설명과 링크, 쓰면 뭐가 좋은지를 함께 적었습니다. 개인 정보는 공개본에 넣지 않습니다.</p>
+</header>
+
+<section>
+<h2>메일 요약</h2>
+<p class="note">최근 메일 중 공개 가능한 AI·개발 뉴스레터만 골라 요약했습니다. 개인 메일과 보안·인증 메일은 제외했습니다.</p>
+<ul>
+<li><strong>DEV Community — OpenClaw Challenge Round 2 시작</strong> (12월 17일) — OpenClaw로 에이전트·자동화·실험 프로젝트를 만드는 챌린지 2라운드가 열렸습니다. 연말 테마 3개 트랙, 최대 4명 수상, Requesty 크레딧 5,000달러와 NVIDIA DGX Spark(NVIDIA OpenShell 보안 구현 부문, 일부 지역 한정)가 걸려 있습니다.
+<div class="benefit">에이전트 프로젝트를 만들어 볼 동기이자, 보안 구현(OpenShell)을 함께 연습할 기회입니다.</div></li>
+<li><strong>NVIDIA GTC 2027 등록 시작</strong> (12월 17일) — 2027년 3월 15~18일 샌프란시스코 인근 산호세에서 열리며(워크숍 3월 14일), 피지컬 AI·에이전틱 AI·AI 인프라 등 500개 이상 세션이 예고됐습니다. 2027년 1월 15일까지 등록하면 최대 350달러 조기 할인입니다.
+<div class="benefit">참석을 검토 중이라면 조기 등록 마감 전에 일정과 비용을 판단할 수 있습니다.</div></li>
+<li><strong>DEV Digest — 프롬프트 인젝션 공격 40개 중 12개가 통한 AWS AI SRE 실험</strong> (12월 16일) — 모니터링 도구가 신뢰할 수 없는 입력을 처리하는 구조에서는 표준 보안 경계가 무너질 수 있다는 사례를 다룹니다.
+<div class="benefit">에이전트에 로그·티켓 같은 외부 입력을 넣을 때 인젝션 방어를 설계하는 참고 사례입니다.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>AI 주요 소식</h2>
+<ul>
+<li><strong><a href="https://www.fastcompany.com/91659238/states-suing-anthropic-openai-meta-spacex-alphabet-over-ai-safety-concerns-what-theyre-demanding">미국 4개 주, 프런티어 AI 개발 중단 소송</a></strong> (12월 16일) — 뉴멕시코·켄터키·뉴햄프셔·로드아일랜드 법무장관이 OpenAI, Anthropic, Google, Meta, SpaceX와 중국 AI 기업들을 상대로 연방 소송을 제기했습니다. 고위험 모델을 ‘초위험 활동’으로 규정하고, 독립 전문가가 안전성을 확인할 때까지 신규 모델 학습·출시를 막아 달라고 요구했습니다.
+<div class="benefit">프런티어 모델 출시 일정과 기업용 AI 도입 정책이 규제·소송 리스크에 얼마나 민감한지 판단하는 기준이 됩니다.</div></li>
+<li><strong><a href="https://9to5google.com/2026/12/16/gemini-titanium/">Google DeepMind, 보안 특화 모델 Gemini Titanium 공개</a></strong> (12월 16일) — 취약점 발견·검증·패치와 악성코드 역공학에 특화된 사이버 방어 모델로, 일반 공개 대신 검증된 정부·핵심 인프라·보안 연구 파트너에게만 제공됩니다. 가격은 입력 100만 토큰당 6달러, 출력 30달러이며, 외부 연구자 5명이 48시간 동안 알려지지 않은 취약점 100건 이상을 찾았다고 밝혔습니다.
+<div class="benefit">강력한 보안 모델은 범용 챗봇과 분리해 접근 통제를 강화하는 방향이라, 기업 보안팀의 AI 도입 기준을 세울 때 참고할 수 있습니다.</div></li>
+<li><strong><a href="https://replit.com/news/replit-acquires-cline">Replit, 오픈소스 코딩 에이전트 Cline 인수</a></strong> (12월 16일) — 다운로드 1,500만 회를 넘긴 오픈소스 AI 코딩 에이전트 Cline을 인수했습니다. 코드는 Apache 2.0 오픈소스로 유지되지만 호스팅 계정 신규 가입은 중단되고, 기존 크레딧과 ClinePass는 2027년 1월 15일까지만 사용할 수 있습니다.
+<div class="benefit">Cline 사용자는 호스팅 종료 전에 다른 모델 제공자로 전환을 준비해야 하고, 오픈소스 코딩 에이전트 시장의 재편 흐름을 보여줍니다.</div></li>
+<li><strong><a href="https://siliconangle.com/2026/12/16/anthropic-brings-arm-onboard-to-advance-the-model-hardware-standard-for-physical-ai-devices/">Anthropic·Arm, AI 에이전트용 하드웨어 표준 확장</a></strong> (12월 16일) — Arm이 Model Hardware Standard(MHS)의 주요 공동 개발자로 합류했습니다. MHS는 AI 에이전트가 실험 장비·로봇·센서 등 물리 장치를 하나의 인터페이스로 안전하게 제어하기 위한 규격으로 현재 연구 프리뷰 단계이며, 오픈소스 공개가 준비되고 있습니다.
+<div class="benefit">MCP가 소프트웨어 도구 연결을 표준화했듯, MHS는 제조·연구 장비 자동화에서 장치별 연동 비용을 줄일 가능성이 있습니다.</div></li>
+</ul>
+<p class="note">어제 호에서 다룬 앤트로픽 내부 에이전트 보고서와 엔비디아 중국향 칩 출하 중단 보도는 후속 보도가 이어졌으나 중복이라 이번 호에서는 생략했습니다.</p>
+</section>
+
+<section>
+<h2>X에서 뜨는 AI</h2>
+<ul>
+<li><strong><a href="https://npuindia.org/chatgpt-can-now-guess-your-phone-password-reconstruct-shredded-documents-3062337-2026-12-16/">GPT-6.3 Astra, 파쇄 문서 복원 시연이 확산</a></strong> (12월 15일 게시, 16일 확산) — 교차 파쇄기로 자른 문서 4개를 위에서 촬영한 이미지 한 장으로 약 20분 만에 복원했다는 게시물이 2,100만 회 이상 조회된 것으로 보도됐습니다. 단일 사용자의 시연이며 독립 재현 결과는 아닙니다.
+<div class="benefit">민감 문서는 일반 파쇄만으로 충분하다고 가정하지 말고 파쇄 등급과 폐기 절차를 점검할 계기가 됩니다.</div></li>
+<li><strong><a href="https://mobile.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/">화면을 가린 영상에서 휴대폰 PIN 추측 실험</a></strong> (12월 16일) — 화면이 보이지 않는 영상 5개 중 4개에서 10회 이내 후보 안에 정답 PIN이 포함됐다는 실험이 공유됐습니다. 손가락 움직임과 기기 기울기만으로 추정했지만 표본이 5개뿐이라 실제 성공률로 일반화할 수 없습니다.
+<div class="benefit">공공장소나 화상회의에서 PIN을 입력하는 행동 자체가 단서가 될 수 있어 생체 인증 사용의 중요성을 보여줍니다.</div></li>
+<li><strong><a href="https://www.launchvideo.com/directory/meta-4">Meta 개인 AI 에이전트 Muse, 인도 출시 게시물 확산</a></strong> (12월 16일) — 이메일 발송, 여행 예약, 쇼핑, 웹 탐색 등을 수행하되 메시지 발송이나 구매 전에는 승인을 받는 개인 에이전트 Muse의 인도 출시 게시물이 약 200만 회 조회됐습니다.
+<div class="benefit">실제 업무를 수행하는 개인 에이전트가 대형 플랫폼의 핵심 제품이 되고 있으며, 승인 절차가 신뢰 설계의 중심임을 보여줍니다.</div></li>
+</ul>
+<p class="note">X 화제는 12월 15~16일 게시·확산 기준이며, 게시물 내용은 검증된 사실과 구분해서 봐야 합니다.</p>
+</section>
+
+<section>
+<h2>오픈웨이트 LLM 랭킹</h2>
+<p class="note">BenchLeader 오픈웨이트 순위, 2026-12-16 기준 BenchLeader 점수입니다(대상 모델 199개, 내려받아 직접 실행 가능한 오픈웨이트 모델만). 순위는 평가 방식마다 다릅니다.</p>
+<ol>
+<li><strong>Kimi K3.1 Pro</strong> (Moonshot AI) · 71.2 — 현재 목록 1위.
+<div class="benefit">자체 호스팅으로 최고 수준 품질을 데이터 외부 유출 없이 쓸 수 있습니다.</div></li>
+<li><strong>DeepSeek V4.1 Flash 1214 (max)</strong> · 68.8 — 새로 순위에 오른 최신 스냅샷이 2위까지 올랐습니다.
+<div class="benefit">최신 개선분을 자체 환경에서 바로 시험해 볼 후보입니다.</div></li>
+<li><strong>Hy4 (high)</strong> · 68.0 — 상위권에서 품질·비용 균형이 좋은 모델로 꼽힙니다.
+<div class="benefit">대량 처리용 자체 모델 후보로 검토할 만합니다.</div></li>
+<li><strong>Kimi K3 (max)</strong> · 65.4 — Kimi 계열 구형 상위 모델.
+<div class="benefit">이미 검증된 구성이라 안정성을 중시하는 환경에 적합합니다.</div></li>
+<li><strong>DeepSeek V4.1 Flash 1017 (max)</strong> · 65.3 — 빠른 응답이 강점인 스냅샷.
+<div class="benefit">실시간 응답이 필요한 서비스에 적용을 검토할 수 있습니다.</div></li>
+</ol>
+<p><a href="https://www.benchleader.com/leaderboards/best/open-weights-top">전체 랭킹 보기</a></p>
+</section>
+
+<section>
+<h2>GitHub 랭킹</h2>
+<p class="note">GitHub Trending 일간 목록에서 AI 관련 저장소만 골라, 그날 얻은 별 수 순으로 정렬했습니다(누적 별순 아님). 2026-12-16 트렌딩을 12월 17일 아침에 조회한 기준이며, 별 수는 조회 시점에 따라 계속 변합니다.</p>
+<ol>
+<li><strong>BitterSecurity/Decepticon</strong> · 하루 +2,615 — 레드팀용 자율 해킹 에이전트.
+<div class="benefit">보안 점검을 에이전트로 자동화하는 사례를 참고할 수 있습니다. 사용 시 법적·윤리적 범위를 확인하세요.</div></li>
+<li><strong>heygen-com/hyperframes</strong> · 하루 +2,126 — HTML을 써서 MP4 영상으로 렌더링하는 오픈소스 AI 영상 편집 도구. Claude Code·Codex로 영상을 만들 수 있습니다.
+<div class="benefit">코드로 영상 제작을 자동화해 반복 편집 시간을 줄일 수 있습니다.</div></li>
+<li><strong>mattpocock/skills</strong> · 하루 +1,313 — 작고 조합 가능한 실무 엔지니어링 스킬 모음.
+<div class="benefit">검증된 작업 방식을 스킬로 가져다 써서 코딩 에이전트 결과 품질을 높일 수 있습니다.</div></li>
+<li><strong>mksglu/context-mode</strong> · 하루 +968 — 긴 도구 출력을 컨텍스트 밖에 두고 검색으로 찾아 쓰게 해 토큰 낭비를 줄이는 로컬 플러그인.
+<div class="benefit">긴 작업에서 비용과 컨텍스트 부족을 함께 줄일 수 있습니다.</div></li>
+<li><strong>NousResearch/hermes-agent</strong> · 하루 +672 — “사용자와 함께 성장하는 에이전트”를 표방하는 에이전트 프로젝트.
+<div class="benefit">개인 에이전트 구조를 비교·학습하는 참고 자료가 됩니다.</div></li>
+</ol>
+<p><a href="https://github.com/trending">집계 원본 보기</a></p>
+</section>
+
+<section>
+<h2>Claude Code 스킬 랭킹</h2>
+<p class="note">GitHub 별 총합 기준, 2026-12-16 집계입니다(후보 1,362개 중 SKILL.md 보유·라이선스 확인 등 검사를 통과한 상위 항목). 별은 품질이 아니라 관심의 지표이니 설치 전 내용을 읽어보세요.</p>
+<ol>
+<li><strong>mattpocock/skills</strong> · 348,541 — 작고 조합 가능한 실무 엔지니어링 스킬 팩.
+<div class="benefit">프레임워크에 전 과정을 맡기지 않고 필요한 스킬만 골라 자기 방식대로 조정할 수 있습니다.</div></li>
+<li><strong>obra/superpowers</strong> · 338,672 — 명세·계획·테스트 우선 개발과 리뷰를 절차로 강제하는 스킬 모음.
+<div class="benefit">큰 작업을 맡길 때 에이전트가 단계를 건너뛰는 일을 줄입니다.</div></li>
+<li><strong>affaan-m/ECC</strong> · 323,591 — 스킬 311개·에이전트 71개·훅·규칙을 담은 대형 플러그인.
+<div class="benefit">계획·테스트·리뷰·학습을 한 번에 갖추고 싶을 때 살펴볼 만합니다.</div></li>
+<li><strong>DietrichGebert/ponytail</strong> · 214,078 — 검증과 보안을 줄이지 않으면서 필요한 만큼만 코드를 쓰게 하는 스킬.
+<div class="benefit">과잉 구현을 줄여 코드 양과 유지보수 비용을 낮추는 데 직접 도움이 됩니다.</div></li>
+<li><strong>anthropics/skills</strong> · 208,495 — Anthropic 공식 스킬 모음(문서·디자인·MCP 빌딩 등).
+<div class="benefit">공식 제공이라 호환성과 신뢰도가 높고, 스킬 작성법을 배우기 좋습니다.</div></li>
+</ol>
+<p><a href="https://github.com/selan-ai/top-claude-code-skills">전체 랭킹 보기</a></p>
+</section>
+
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-16.html">← 12월 16일</a><a class="home" href="./index.html">목록</a><span>다음 날짜 없음 →</span></nav>
+<footer>공개 자료만으로 만들었습니다. 각 항목의 날짜와 집계 기준을 함께 적었으니, 링크에서 원문을 확인하세요.</footer>
+</main>
+<script>
+const synth = window.speechSynthesis;
+function speakReport(){
+  if(!synth){ alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.'); return; }
+  synth.cancel();
+  const clone = document.getElementById('report').cloneNode(true); clone.querySelectorAll('.datenav').forEach(n=>n.remove()); const text = clone.innerText.replace(/🔊|정지/g,'');
+  const chunks = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+  chunks.forEach(chunk=>{
+    const u = new SpeechSynthesisUtterance(chunk.trim());
+    u.lang = 'ko-KR';
+    synth.speak(u);
+  });
+}
+document.getElementById('listen').addEventListener('click', speakReport);
+document.getElementById('stop').addEventListener('click', ()=> synth && synth.cancel());
+</script>
+</body>
+</html>
