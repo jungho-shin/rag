@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 일일 보고 · 2026-12-19</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f5f0;--card:#fff;--text:#1d1b16;--muted:#6b665c;--line:#e4ded2;--accent:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#211e1a;--text:#f2ede4;--muted:#b3aa9c;--line:#37322b;--accent:#f0b269}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+header{margin-bottom:28px}h1{font-size:2rem;margin:0 0 6px}.date{color:var(--muted)}
+.controls{display:flex;gap:10px;margin:18px 0}button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+h2{margin:0 0 14px;font-size:1.3rem}ol,ul{margin:0;padding-left:1.3em}li{margin:0 0 16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.benefit{color:var(--muted)}.benefit::before{content:"쓰면 좋은 점 · ";font-weight:600}
+.note{color:var(--muted);font-size:.95rem}footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+.datenav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}.datenav a,.datenav span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem}.datenav span{color:var(--muted);opacity:.6}.datenav .home{font-weight:600}
+</style>
+</head>
+<body>
+<main id="report">
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-18.html">← 12월 18일</a><a class="home" href="./index.html">목록</a><span>다음 날짜 없음 →</span></nav>
+<header>
+<h1>AI 일일 보고</h1>
+<div class="date">2026년 12월 19일 토요일 (공개용)</div>
+<div class="controls">
+<button class="primary" id="listen" type="button">🔊 듣기</button>
+<button id="stop" type="button">정지</button>
+</div>
+<p class="note">항목마다 설명과 링크, 쓰면 뭐가 좋은지를 함께 적었습니다. 개인 정보는 공개본에 넣지 않습니다.</p>
+</header>
+
+<section>
+<h2>메일 요약</h2>
+<p class="note">최근 메일 중 공개 가능한 AI·개발 뉴스레터와 공지만 골라 요약했습니다. 개인 메일과 보안·인증 메일은 제외했습니다.</p>
+<ul>
+<li><strong>Langfuse 업데이트 — 트레이스 평가, 채팅 차트, AI 게이트웨이 가상 모델</strong> (12월 19일) — 에이전트 실행 전체 궤적(도구 호출과 중간 단계 포함)을 LLM 심판·결정 모델·코드 평가기로 채점하는 트레이스 평가 베타, MCP로 지표를 차트로 받는 기능, 로드밸런싱·폴백·그룹별 예산과 가드레일을 갖춘 AI 게이트웨이 가상 모델이 추가됐습니다. Langfuse가 속한 ClickHouse의 5억 달러 시리즈 E 소식도 함께 전했습니다.
+<div class="benefit">최종 답변만으로는 안 보이는 에이전트 실패를 궤적 단위로 잡아낼 수 있어, 에이전트 운영 품질 관리에 직접 쓸 수 있습니다.</div></li>
+<li><strong>DEV Digest — MCP 서버에 킬 스위치와 서명 영수증 넣기</strong> (12월 18일) — 공개 MCP 서버 대부분에 거래 한도, 킬 스위치, 암호학적으로 서명된 영수증 같은 기본 보안 통제가 없다는 지적과 함께, 서버 매니페스트에 최소 통제 패턴을 넣고 실행 전 결정적 게이트로 강제하는 방법을 소개했습니다.
+<div class="benefit">에이전트에게 외부 도구 권한을 줄 때 무단 실행을 막고 실행 결과를 오프라인으로 검증하는 설계 참고가 됩니다.</div></li>
+<li><strong>TypeSafe AI — Jev 1.16.0, 첫 장기지원(LTSafe) 모델</strong> (12월 18일) — 12개월 전 중단 공지와 24개월 수명 보장을 약속하는 첫 LTSafe 모델 jev-1.16.0을 공개했고, 2026년 말까지 50% 할인합니다. 워크스페이스·지출 한도, HIPAA·SSO 지원도 알렸고, 2027년 1월 중순부터 EU·APAC 처리 지역이 추가될 예정이라고 합니다.
+<div class="benefit">API 모델이 예고 없이 바뀌는 위험을 줄여, 소프트웨어에 깊이 박아 넣는 용도로 검토할 수 있습니다.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>AI 주요 소식</h2>
+<ul>
+<li><strong><a href="https://fourweekmba.com/ai-googles-gemini-helium-costs-50-less-than-gemini-4-neon/">구글, 고속 실무 모델 Gemini Helium 출시</a></strong> (12월 18일) — 대량 작업, 병렬 서브에이전트, 코딩과 복잡한 일상 과업을 겨냥한 모델로 Gemini API·AI Studio·Gemini 앱·검색 AI 모드에 풀렸습니다. 가격은 100만 토큰당 입력 1.50달러·출력 7.50달러로 전임 Hydrogen과 같고, 100만 토큰 컨텍스트를 지원합니다. 구글은 같은 가격에 출력 토큰을 40% 이상 줄였다고 설명합니다.
+<div class="benefit">큰 모델이 계획을 세우고 Helium이 병렬로 실행하는 구성을 같은 단가로 시험할 수 있습니다. 실제 비용은 토큰 사용량으로 확인해야 합니다.</div></li>
+<li><strong><a href="https://agentwire.news/a/2026-12-18-anthropic-offers-up-to-100-million-for-scientists-to-test-biology-ideas-found-by">Anthropic, Claude가 찾은 생물학 가설 수백 건 공개와 최대 1억 달러 검증 지원</a></strong> (12월 17일 발표) — Claude 에이전트 팀이 두 달간 공개 유전체·단백질 자료를 훑어 찾은 후보 발견 수만 건 중 수백 건을 ‘Claude Conjectures’ 공개 목록으로 추렸습니다. 아직 실험으로 확인된 것은 아니고, 자체 실험실에서 4건에 대한 초기 근거를 얻었다고 합니다. 학계·비영리 연구실이 검증하면 과제당 현금 12만 달러와 Claude 크레딧 10만 달러를 지원하며, 전체 규모는 최대 1억 달러입니다.
+<div class="benefit">AI가 가설을 대량으로 만들고 사람이 실험으로 거르는 연구 방식이 어디까지 통하는지 보여 주는 사례로, 결과는 2027년 이후 검증 보고로 판단해야 합니다.</div></li>
+<li><strong><a href="https://ainewsway.com/news/thinking-machines-opens-inkling-interaction">Thinking Machines, 전이중 모델 Inkling Interaction 공개</a></strong> (12월 17일) — 듣고 보고 말하면서 도구 호출과 백그라운드 작업을 병렬로 갈라 실행하는 실시간 음성·영상 모델입니다. 총 약 4,100억 개(활성 116억 개) 파라미터이며, 미국 성인 대상 무료 플레이그라운드(세션 최대 6분)가 열렸고 API는 디자인 파트너와 대기자 명단 단계입니다. 자체 보고 점수는 음성-음성 지수 86.9(백엔드 결합 시 87.4)입니다.
+<div class="benefit">대화를 멈추지 않고 일을 시키는 음성 에이전트 UX의 방향을 확인할 수 있습니다. 아직 미국 한정 미리보기라 국내 적용은 API 공개를 기다려야 합니다.</div></li>
+<li><strong><a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=454827">현대차그룹, 새만금 AI 데이터센터 사업비 10조 원으로 확대</a></strong> (12월 18일) — 기존 5조 8,000억 원에서 10조 원으로 늘렸고, 현대차그룹 4조 9,000억 원과 외부 투자 5조 1,000억 원으로 마련합니다. 2027년 3월 착공해 2029년 완공·서비스 개시가 목표이며, 자율주행·로봇·제조 AI 등 피지컬 AI 학습 거점으로 쓸 계획입니다. 200MW 태양광 발전 시설도 병행합니다.
+<div class="benefit">국내 피지컬 AI 연산 인프라의 규모와 일정이 구체화돼, 관련 GPU 서비스와 협력 기회를 가늠할 수 있습니다.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>X에서 뜨는 AI</h2>
+<ul>
+<li><strong><a href="https://ainews.q-sci.org/transcripts/2026-12-18.html">“파쇄한 문서를 AI가 복원했다” 영상 5,170만 조회 화제</a></strong> (12월 18일 화제) — 스탠퍼드 학생이 파쇄한 문서 4건을 GPT-6.3 Astra로 20분 만에 복원했다는 영상이 X에서 5,170만 회 조회됐다고 보도됐습니다. 다만 조각을 늘어놓는 데 약 90분이 걸렸다는 본인 설명도 함께 전해져, 데모 조건을 함께 봐야 합니다.
+<div class="benefit">문서 파쇄만으로 정보가 안전해지지 않을 수 있다는 보안 교훈과, 화제 데모의 숨은 준비 과정을 확인하는 습관이 필요합니다.</div></li>
+<li><strong><a href="https://www.signalandnoise.email/daily-state/2026-12-18/">Mistral 5 ‘NemoChonk’ 오픈웨이트와 라이선스 논쟁</a></strong> (12월 18일 논의) — Mistral 5 Flash·Nano 공개에 효율성에 대한 환호와 수정 MIT 라이선스 조건에 대한 반발이 함께 오갔습니다. 토렌트 마그넷 링크로 가중치를 배포한 방식도 화제가 됐습니다.
+<div class="benefit">오픈웨이트라고 해도 상용 조건이 모델마다 다르므로, 도입 전 라이선스 확인이 필수라는 점을 다시 보여 줍니다.</div></li>
+<li><strong><a href="https://www.signalandnoise.email/daily-state/2026-12-18/">벤치마크 신뢰성 논쟁 — Vending Bench 주장과 평가 감사</a></strong> (12월 18일 논의) — GPT-6.3 Astra가 Vending Bench 2 시뮬레이션을 깨뜨렸다는 미확인 주장과 함께, AI 평가 자체의 결함을 지적하는 감사가 화제가 됐습니다.
+<div class="benefit">모델 순위를 볼 때 점수만이 아니라 평가 설계와 재현 가능성을 함께 따져야 합니다.</div></li>
+</ul>
+<p class="note">X 화제는 게시·확산 기준이며, 게시물 내용은 검증된 사실과 구분해서 봐야 합니다.</p>
+</section>
+
+<section>
+<h2>오픈웨이트 LLM 랭킹</h2>
+<p class="note">BenchLeader 오픈웨이트 순위, 2026-12-18 기준 BenchLeader Index입니다(대상 모델 201개, 내려받아 직접 실행 가능한 오픈웨이트 모델만). 제작사 자체 발표 점수를 제외하고 독립 평가·공개 아레나 결과를 표준화한 지수이며, 지수는 그날의 전체 모델 대비 상대값이라 모델이 나빠지지 않아도 점수가 내려갈 수 있습니다.</p>
+<ol>
+<li><strong>Kimi K3.1 Pro</strong> (Moonshot AI) · 69.8 — 1위 유지.
+<div class="benefit">자체 호스팅으로 최고 수준 품질을 데이터 외부 유출 없이 쓸 수 있습니다.</div></li>
+<li><strong>Hy4 (high)</strong> (Tencent) · 67.9 — 2위로 올라섰습니다.
+<div class="benefit">대량 처리용 자체 모델 후보로 검토할 만합니다.</div></li>
+<li><strong>DeepSeek V4.1 Flash 1214 (max)</strong> · 65.7 — 3위.
+<div class="benefit">최신 개선분을 자체 환경에서 바로 시험해 볼 후보입니다.</div></li>
+<li><strong>Kimi K3 (max)</strong> (Moonshot AI) · 65.2 — 4위.
+<div class="benefit">K3.1 Pro보다 가벼운 구성으로 품질을 비교해 볼 수 있습니다.</div></li>
+<li><strong>Muse Spark Open (xhigh)</strong> (Meta) · 64.7 — 5위.
+<div class="benefit">Meta 계열 오픈웨이트를 자체 환경에서 시험할 후보입니다.</div></li>
+</ol>
+<p><a href="https://www.benchleader.com/leaderboards/best/open-weights-top">전체 랭킹 보기</a></p>
+</section>
+
+<section>
+<h2>GitHub 랭킹</h2>
+<p class="note">GitHub Trending 일간 목록에서 AI 관련 저장소만 골라, 그날 얻은 별 수 순으로 정렬했습니다(누적 별순 아님). 2026-12-19 아침 07:59~08:00 KST 조회 기준이며, GitHub의 일간 집계 구간과 조회 시점에 따라 별 수는 계속 변합니다.</p>
+<ol>
+<li><strong>mattpocock/skills</strong> · 하루 +1,242 — 실제 소프트웨어 엔지니어링 업무용 에이전트 스킬 모음.
+<div class="benefit">요구사항 확인·설계·리뷰 같은 실무 절차를 작은 스킬 단위로 붙여 작업 품질을 일정하게 만들 수 있습니다.</div></li>
+<li><strong>shanraisshan/claude-code-best-practice</strong> · 하루 +1,179 — Claude Code 활용 모범사례 모음.
+<div class="benefit">스킬·훅·서브에이전트를 실무 워크플로에 어떻게 조합하는지 빠르게 파악할 수 있습니다.</div></li>
+<li><strong>openai/plugins</strong> · 하루 +1,117 — OpenAI 공식 플러그인 저장소.
+<div class="benefit">외부 도구 연동을 플러그인 형태로 패키징하는 공식 구조를 참고해 자체 에이전트 확장을 만들 수 있습니다.</div></li>
+<li><strong>Leonxlnx/cinetic</strong> · 하루 +768 — 코딩 에이전트가 연출하는 시네마틱 런칭 필름·모션 디자인 도구.
+<div class="benefit">제품 소개 영상을 코드로 만들어 반복 수정과 버전 관리를 쉽게 할 수 있습니다.</div></li>
+<li><strong>obra/superpowers</strong> · 하루 +715 — 에이전트 스킬 프레임워크이자 소프트웨어 개발 방법론.
+<div class="benefit">계획부터 구현·검증까지 절차를 체계화해 재현 가능한 작업 흐름을 만들 수 있습니다.</div></li>
+</ol>
+<p><a href="https://github.com/trending">집계 원본 보기</a></p>
+</section>
+
+<section>
+<h2>Claude Code 스킬 랭킹</h2>
+<p class="note">GitHub 별 총합 기준, 2026-12-18 집계입니다(후보 1,363개 중 SKILL.md 보유·라이선스 확인 등 검사를 통과한 상위 항목). 별은 품질이 아니라 관심의 지표이니 설치 전 내용을 읽어보세요.</p>
+<ol>
+<li><strong>mattpocock/skills</strong> · 351,098 — 작고 조합 가능한 실무 엔지니어링 스킬 팩. 전날보다 1,219개 늘었습니다.
+<div class="benefit">프레임워크에 전 과정을 맡기지 않고 필요한 스킬만 골라 자기 방식대로 조정할 수 있습니다.</div></li>
+<li><strong>obra/superpowers</strong> · 339,911 — 명세·계획·테스트 우선 개발과 리뷰를 절차로 강제하는 스킬 모음.
+<div class="benefit">큰 작업을 맡길 때 에이전트가 단계를 건너뛰는 일을 줄입니다.</div></li>
+<li><strong>affaan-m/ECC</strong> · 324,434 — 스킬·에이전트·훅·규칙을 담은 대형 플러그인.
+<div class="benefit">계획·테스트·리뷰·학습을 한 번에 갖추고 싶을 때 살펴볼 만합니다.</div></li>
+<li><strong>DietrichGebert/ponytail</strong> · 215,546 — 검증과 보안을 줄이지 않으면서 필요한 만큼만 코드를 쓰게 하는 스킬.
+<div class="benefit">과잉 구현을 줄여 코드 양과 유지보수 비용을 낮추는 데 직접 도움이 됩니다.</div></li>
+<li><strong>anthropics/skills</strong> · 209,148 — Anthropic 공식 스킬 모음(문서·디자인·MCP 빌딩 등).
+<div class="benefit">공식 제공이라 호환성과 신뢰도가 높고, 스킬 작성법을 배우기 좋습니다.</div></li>
+</ol>
+<p><a href="https://github.com/selan-ai/top-claude-code-skills">전체 랭킹 보기</a></p>
+</section>
+
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-18.html">← 12월 18일</a><a class="home" href="./index.html">목록</a><span>다음 날짜 없음 →</span></nav>
+<footer>공개 자료만으로 만들었습니다. 각 항목의 날짜와 집계 기준을 함께 적었으니, 링크에서 원문을 확인하세요.</footer>
+</main>
+<script>
+const synth = window.speechSynthesis;
+function speakReport(){
+  if(!synth){ alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.'); return; }
+  synth.cancel();
+  const clone = document.getElementById('report').cloneNode(true); clone.querySelectorAll('.datenav').forEach(n=>n.remove()); const text = clone.innerText.replace(/🔊|정지/g,'');
+  const chunks = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+  chunks.forEach(chunk=>{
+    const u = new SpeechSynthesisUtterance(chunk.trim());
+    u.lang = 'ko-KR';
+    synth.speak(u);
+  });
+}
+document.getElementById('listen').addEventListener('click', speakReport);
+document.getElementById('stop').addEventListener('click', ()=> synth && synth.cancel());
+</script>
+</body>
+</html>
