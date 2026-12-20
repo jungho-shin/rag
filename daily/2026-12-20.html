@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 일일 보고 · 2026-12-20</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f5f0;--card:#fff;--text:#1d1b16;--muted:#6b665c;--line:#e4ded2;--accent:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#211e1a;--text:#f2ede4;--muted:#b3aa9c;--line:#37322b;--accent:#f0b269}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+header{margin-bottom:28px}h1{font-size:2rem;margin:0 0 6px}.date{color:var(--muted)}
+.controls{display:flex;gap:10px;margin:18px 0}button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+h2{margin:0 0 14px;font-size:1.3rem}ol,ul{margin:0;padding-left:1.3em}li{margin:0 0 16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.benefit{color:var(--muted)}.benefit::before{content:"쓰면 좋은 점 · ";font-weight:600}
+.note{color:var(--muted);font-size:.95rem}footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+.datenav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}.datenav a,.datenav span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem}.datenav span{color:var(--muted);opacity:.6}.datenav .home{font-weight:600}
+</style>
+</head>
+<body>
+<main id="report">
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-19.html">← 12월 19일</a><a class="home" href="./index.html">목록</a><a href="./2026-12-21.html">12월 21일 →</a></nav>
+<header>
+<h1>AI 일일 보고</h1>
+<div class="date">2026년 12월 20일 일요일 (공개용)</div>
+<div class="controls">
+<button class="primary" id="listen" type="button">🔊 듣기</button>
+<button id="stop" type="button">정지</button>
+</div>
+<p class="note">항목마다 설명과 링크, 쓰면 뭐가 좋은지를 함께 적었습니다. 개인 정보는 공개본에 넣지 않습니다.</p>
+</header>
+
+<section>
+<h2>메일 요약</h2>
+<p class="note">최근 메일 중 공개 가능한 AI·개발 공지만 골라 요약했습니다. 개인 메일과 보안·인증 메일은 제외했습니다.</p>
+<ul>
+<li><strong>TypeSafe AI — 고객 약관·처리 지역 변경 안내</strong> (12월 19일) — 2027년 1월 16일 이후 기존 API 엔드포인트가 미국 외에 EU·아시아태평양(중국 제외)에서도 요청을 처리할 수 있게 되며, 코드 변경이나 추가 요금은 없다고 합니다. 미국 내 처리만 원하면 별도 엔드포인트로 바꿔야 하고 그 경우 요율은 1.1배입니다. 개정 고객 약관은 2027년 2월 17일부터 기존 표준 약관 고객에게 적용됩니다.
+<div class="benefit">데이터 처리 지역이 바뀌면 지연시간은 줄 수 있지만, 규제·사내 정책상 처리 지역을 고정해야 하는 경우 마감 전에 엔드포인트 선택을 결정해야 합니다.</div></li>
+</ul>
+<p class="note">그 밖에 공개 가능한 AI·개발 뉴스레터는 확인되지 않아, 개인 메일은 싣지 않았습니다.</p>
+</section>
+
+<section>
+<h2>AI 주요 소식</h2>
+<ul>
+<li><strong><a href="https://explainx.ai/catch-up-on-ai/2026-12-19">Anthropic, 차기 Opus부터 LLM 사전학습 연구 차단</a></strong> (12월 18~19일 보도) — 차기 Opus 모델부터 데이터·토크나이저·아키텍처·옵티마이저·스케일링 등 모든 규모의 LLM 사전학습 연구를 기본 차단하고, 차단 시 이전 Claude 모델로 넘어가는 방식이 보인다고 합니다. 공개 모델이 LLM 연구 역량을 덜 키우도록 학습을 조정했다는 설명도 함께 나왔습니다.
+<div class="benefit">프런티어 모델을 연구 도구로 쓰는 팀은 작업 종류에 따라 모델 선택과 우회 경로를 미리 점검해야 합니다. 내부 모델에는 같은 제한이 없다는 점이 논쟁거리입니다.</div></li>
+<li><strong><a href="https://sixsixai.com/news/2026-12-19-ai-news/">Prime Intellect, 장기 에이전트용 오픈웨이트 INTELLECT-4 공개</a></strong> (12월 19일) — 총 2,840억 개(활성 130억 개) 파라미터, 100만 토큰 컨텍스트의 MoE 모델을 MIT 라이선스로 공개했습니다. 며칠씩 이어지는 코딩·리서치 작업에서 맥락을 잃지 않도록 재귀형 언어모델 방식으로 후학습했다고 하며, 점수는 제작사 자체 보고입니다.
+<div class="benefit">긴 작업을 자체 환경에서 돌리는 에이전트 후보로 시험할 수 있지만, 자체 보고 점수는 독립 평가로 검증해야 합니다.</div></li>
+<li><strong><a href="https://sixsixai.com/news/2026-12-19-ai-news/">Meta, 로컬 에이전트용 오픈웨이트 Muse Glimmer 1.5 공개</a></strong> (12월 18~19일 보도) — 약 300억 개 파라미터의 밀집형 멀티모달 모델로, 32GB 이상 Mac이나 소비자용 단일 GPU PC에서 오프라인으로 코딩·다단계 에이전트 작업을 겨냥합니다. Apache 2.0 라이선스이며 출시 시점 호스팅 API는 없다고 보도됐습니다.
+<div class="benefit">데이터를 밖으로 보내지 않고 로컬에서 에이전트를 돌릴 수 있어, 사내 코드나 개인 자료를 다루는 용도에 적합한지 직접 측정해 볼 만합니다.</div></li>
+<li><strong><a href="http://sguys99.github.io/global-ai-news/edition/2026-12-20/">Physical Intelligence, 로봇 파운데이션 모델 π1 공개</a></strong> (12월 20일 브리핑) — 이미지·영상·언어와 로봇 행동을 함께 사전학습한 로봇 파운데이션 모델로, 복잡하고 긴 호흡의 작업을 겨냥했다고 전해집니다.
+<div class="benefit">피지컬 AI 모델이 짧은 동작 흉내에서 긴 작업 수행으로 넘어가는 흐름을 확인할 수 있습니다. 실제 성공률은 원문 평가 조건을 함께 봐야 합니다.</div></li>
+<li><strong><a href="https://sixsixai.com/news/2026-12-19-ai-news/">OpenAI, 실시간 영상까지 보는 GPT-Live-1.2 출시</a></strong> (12월 18일) — 듣고 말하면서 실시간 영상·화면 공유를 동시에 처리하는 음성 모델을 ChatGPT와 API에 넣었습니다. API 오디오 가격은 분당 0.05달러로 보도됐습니다.
+<div class="benefit">카메라로 현장을 비추며 묻는 음성 에이전트 UX를 만들 수 있습니다. 영상 포함 요금과 지연시간은 실제 사용량으로 확인해야 합니다.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>X에서 뜨는 AI</h2>
+<ul>
+<li><strong><a href="https://geekxiao.com/ai-daily-report-2026-12-19/en/">Anthropic의 새 언어 Rattle, 설명 없이 GitHub에 등장해 화제</a></strong> (12월 19일 화제) — 테스트 대신 수학 증명으로 AI가 쓴 코드의 정확성을 보이려는 Rust 계열 시스템 언어로 알려지며 개발자 타임라인에서 크게 퍼졌습니다.
+<div class="benefit">AI 생성 코드의 검증 방식이 테스트에서 형식 증명으로 넓어지는 흐름을 보여 줍니다. 아직 연구 미리보기 단계로 봐야 합니다.</div></li>
+<li><strong><a href="https://offmedian.com/daily?date=2026-12-19">Muse Glimmer 1.5 로컬 실행 논의 확산</a></strong> (12월 19일 집계) — 관련 게시물 44건, 조회 76만 3천 회로 집계됐고, Mac·PC 한 대에서 코딩 에이전트를 돌리는 점이 주목받았습니다.
+<div class="benefit">로컬 모델의 실사용 가능 범위가 넓어지는지, 메모리·속도 실측 후기가 판단 재료가 됩니다.</div></li>
+<li><strong><a href="https://ailetter.ai.kr/ko/d/2026-12-19">Anthropic 사전학습 차단에 구독 해지·반발 논의</a></strong> (12월 19일 논의) — 차기 Opus의 LLM 연구 차단 방침에 학계·개발자 반발이 이어졌고, 내부 모델은 예외라는 점이 쟁점이 됐습니다.
+<div class="benefit">모델 제공사의 안전 정책이 연구 생태계와 경쟁 구도에 미치는 영향을 가늠할 수 있습니다.</div></li>
+</ul>
+<p class="note">X 화제는 게시·확산 기준이며, 게시물 내용은 검증된 사실과 구분해서 봐야 합니다.</p>
+</section>
+
+<section>
+<h2>오픈웨이트 LLM 랭킹</h2>
+<p class="note">BenchLeader 오픈웨이트 순위, 2026-12-19 기준 BenchLeader Index입니다(대상 모델 203개, 내려받아 직접 실행 가능한 오픈웨이트 모델만). 제작사 자체 발표 점수를 제외하고 독립 평가·공개 아레나 결과를 표준화한 지수이며, 지수는 그날의 전체 모델 대비 상대값이라 모델이 나빠지지 않아도 점수가 내려갈 수 있습니다.</p>
+<ol>
+<li><strong>Kimi K3.1 Pro</strong> (Moonshot AI) · 69.8 — 1위 유지.
+<div class="benefit">자체 호스팅으로 최고 수준 품질을 데이터 외부 유출 없이 쓸 수 있습니다.</div></li>
+<li><strong>Hy4 (high)</strong> (Tencent) · 67.9 — 2위 유지.
+<div class="benefit">대량 처리용 자체 모델 후보로 검토할 만합니다.</div></li>
+<li><strong>DeepSeek V4.1 Flash 1214 (max)</strong> · 65.5 — 3위.
+<div class="benefit">최신 개선분을 자체 환경에서 바로 시험해 볼 후보입니다.</div></li>
+<li><strong>Kimi K3 (max)</strong> (Moonshot AI) · 65.2 — 4위.
+<div class="benefit">K3.1 Pro보다 가벼운 구성으로 품질을 비교해 볼 수 있습니다.</div></li>
+<li><strong>Muse Spark Open (xhigh)</strong> (Meta) · 64.6 — 5위. 새로 들어온 Muse Glimmer 1.5는 59.7로 25위입니다.
+<div class="benefit">Meta 계열 오픈웨이트를 자체 환경에서 시험할 후보입니다.</div></li>
+</ol>
+<p><a href="https://www.benchleader.com/leaderboards/best/open-weights-top">전체 랭킹 보기</a></p>
+</section>
+
+<section>
+<h2>GitHub 랭킹</h2>
+<p class="note">GitHub Trending 일간 목록에서 AI 관련 저장소만 골라, 그날 얻은 별 수 순으로 정렬했습니다(누적 별순 아님). 2026-12-20 아침 07:57~07:58 KST 조회 기준이며, GitHub의 일간 집계 구간과 조회 시점에 따라 별 수는 계속 변합니다.</p>
+<ol>
+<li><strong>Leonxlnx/cinetic</strong> · 하루 +1,319 — 코딩 에이전트가 연출하는 시네마틱 런칭 필름·모션 디자인 도구.
+<div class="benefit">제품 소개 영상을 코드로 만들어 반복 수정과 버전 관리를 쉽게 할 수 있습니다.</div></li>
+<li><strong>shanraisshan/claude-code-best-practice</strong> · 하루 +1,184 — Claude Code 활용 모범사례 모음.
+<div class="benefit">스킬·훅·서브에이전트를 실무 워크플로에 어떻게 조합하는지 빠르게 파악할 수 있습니다.</div></li>
+<li><strong>mattpocock/skills</strong> · 하루 +1,170 — 실제 소프트웨어 엔지니어링 업무용 에이전트 스킬 모음.
+<div class="benefit">요구사항 확인·설계·리뷰 같은 실무 절차를 작은 스킬 단위로 붙여 작업 품질을 일정하게 만들 수 있습니다.</div></li>
+<li><strong>openai/plugins</strong> · 하루 +1,136 — OpenAI 공식 플러그인 저장소.
+<div class="benefit">외부 도구 연동을 플러그인 형태로 패키징하는 공식 구조를 참고해 자체 에이전트 확장을 만들 수 있습니다.</div></li>
+<li><strong>obra/superpowers</strong> · 하루 +712 — 에이전트 스킬 프레임워크이자 소프트웨어 개발 방법론.
+<div class="benefit">계획부터 구현·검증까지 절차를 체계화해 재현 가능한 작업 흐름을 만들 수 있습니다.</div></li>
+</ol>
+<p><a href="https://github.com/trending">집계 원본 보기</a></p>
+</section>
+
+<section>
+<h2>Claude Code 스킬 랭킹</h2>
+<p class="note">GitHub 별 총합 기준, 2026-12-19 집계입니다(후보 1,364개 중 SKILL.md 보유·라이선스 확인 등 검사를 통과한 상위 항목). 별은 품질이 아니라 관심의 지표이니 설치 전 내용을 읽어보세요.</p>
+<ol>
+<li><strong>mattpocock/skills</strong> · 352,216 — 작고 조합 가능한 실무 엔지니어링 스킬 팩.
+<div class="benefit">프레임워크에 전 과정을 맡기지 않고 필요한 스킬만 골라 자기 방식대로 조정할 수 있습니다.</div></li>
+<li><strong>obra/superpowers</strong> · 340,521 — 명세·계획·테스트 우선 개발과 리뷰를 절차로 강제하는 스킬 모음.
+<div class="benefit">큰 작업을 맡길 때 에이전트가 단계를 건너뛰는 일을 줄입니다.</div></li>
+<li><strong>affaan-m/ECC</strong> · 324,767 — 스킬·에이전트·훅·규칙을 담은 대형 플러그인.
+<div class="benefit">계획·테스트·리뷰·학습을 한 번에 갖추고 싶을 때 살펴볼 만합니다.</div></li>
+<li><strong>DietrichGebert/ponytail</strong> · 216,139 — 검증과 보안을 줄이지 않으면서 필요한 만큼만 코드를 쓰게 하는 스킬.
+<div class="benefit">과잉 구현을 줄여 코드 양과 유지보수 비용을 낮추는 데 직접 도움이 됩니다.</div></li>
+<li><strong>anthropics/skills</strong> · 209,591 — Anthropic 공식 스킬 모음(문서·디자인·MCP 빌딩 등).
+<div class="benefit">공식 제공이라 호환성과 신뢰도가 높고, 스킬 작성법을 배우기 좋습니다.</div></li>
+</ol>
+<p><a href="https://github.com/selan-ai/top-claude-code-skills">전체 랭킹 보기</a></p>
+</section>
+
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-19.html">← 12월 19일</a><a class="home" href="./index.html">목록</a><a href="./2026-12-21.html">12월 21일 →</a></nav>
+
+<footer>공개 자료만으로 만들었습니다. 각 항목의 날짜와 집계 기준을 함께 적었으니, 링크에서 원문을 확인하세요.</footer>
+</main>
+<script>
+const synth = window.speechSynthesis;
+function speakReport(){
+  if(!synth){ alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.'); return; }
+  synth.cancel();
+  const clone = document.getElementById('report').cloneNode(true); clone.querySelectorAll('.datenav').forEach(n=>n.remove()); const text = clone.innerText.replace(/🔊|정지/g,'');
+  const chunks = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+  chunks.forEach(chunk=>{
+    const u = new SpeechSynthesisUtterance(chunk.trim());
+    u.lang = 'ko-KR';
+    synth.speak(u);
+  });
+}
+document.getElementById('listen').addEventListener('click', speakReport);
+document.getElementById('stop').addEventListener('click', ()=> synth && synth.cancel());
+</script>
+</body>
+</html>
