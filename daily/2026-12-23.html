@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 일일 보고 · 2026-12-23</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f5f0;--card:#fff;--text:#1d1b16;--muted:#6b665c;--line:#e4ded2;--accent:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#211e1a;--text:#f2ede4;--muted:#b3aa9c;--line:#37322b;--accent:#f0b269}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+header{margin-bottom:28px}h1{font-size:2rem;margin:0 0 6px}.date{color:var(--muted)}
+.controls{display:flex;gap:10px;margin:18px 0}button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+h2{margin:0 0 14px;font-size:1.3rem}ol,ul{margin:0;padding-left:1.3em}li{margin:0 0 16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.benefit{color:var(--muted)}.benefit::before{content:"쓰면 좋은 점 · ";font-weight:600}
+.note{color:var(--muted);font-size:.95rem}footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+.datenav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}.datenav a,.datenav span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem}.datenav span{color:var(--muted);opacity:.6}.datenav .home{font-weight:600}
+</style>
+</head>
+<body>
+<main id="report">
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-22.html">← 12월 22일</a><a class="home" href="./index.html">목록</a><span>다음 날짜 없음 →</span></nav>
+<header>
+<h1>AI 일일 보고</h1>
+<div class="date">2026년 12월 23일 수요일 (공개용)</div>
+<div class="controls">
+<button class="primary" id="listen" type="button">🔊 듣기</button>
+<button id="stop" type="button">정지</button>
+</div>
+<p class="note">항목마다 설명과 링크, 쓰면 뭐가 좋은지를 함께 적었습니다. 개인 정보는 공개본에 넣지 않습니다.</p>
+</header>
+
+<section>
+<h2>메일 요약</h2>
+<p class="note">공개 가능한 AI·개발 뉴스레터만 골랐습니다. 개인 메일과 보안·인증 메일은 싣지 않았습니다.</p>
+<ul>
+<li><strong><a href="https://dev.to/">DEV Digest — 프롬프트 인젝션 평가, 모델보다 인프라 경계가 중요</a></strong> (12월 22일 뉴스레터) — 오픈웨이트 모델 6개를 제한적인 Kubernetes 환경에서 시험한 결과, 모델이 숨은 지시를 거부하는지와 관계없이 인프라 경계가 무단 데이터 유출을 일관되게 막았다는 글을 소개했습니다. MCP 레지스트리 항목 5개 중 1개는 최신 릴리스보다 오래된 버전을 설치한다는 글도 함께 실렸습니다.
+<div class="benefit">에이전트 보안을 모델 성능만으로 판단하지 말고 네트워크·권한 경계를 함께 설계해야 한다는 점을, MCP 서버 버전 고정 같은 실무 점검으로 바로 옮길 수 있습니다.</div></li>
+<li><strong><a href="https://dev.to/">DEV Community 뉴스레터 — 연말 챌린지 3건 진행 중</a></strong> (12월 23일 뉴스레터) — OpenClaw 챌린지 2라운드가 12월 23일 마감되고, Presage·Sentry 챌린지는 12월 27일까지 이어진다고 전했습니다. Sentry 쪽은 AI 에이전트 트레이싱 결과를 글로 쓰는 과제입니다.
+<div class="benefit">에이전트 관측·트레이싱을 작은 프로젝트로 시험해 볼 계기가 되고, 마감일이 가까워 연말에 짧게 만들어 보기 좋습니다.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>AI 주요 소식</h2>
+<ul>
+<li><strong><a href="https://testedintelligence.com/moonshot-kimi-k3-2-flash/">문샷 AI, 첫 경량 모델 Kimi K3.2 Flash 출시</a></strong> (12월 22일) — 속도·비용 중심의 첫 Flash 모델로, 100만 토큰 컨텍스트와 이미지·영상 입력을 지원하고 중국산 칩(화웨이 Ascend 등)에 최적화됐다고 전했습니다. API와 오픈웨이트 공개는 수 주 내 예정이며, 벤치마크 수치는 문샷 자체 발표입니다.
+<div class="benefit">긴 문서·영상 입력이 필요한 대량 처리를 싸게 돌릴 후보가 늘고 있어, API가 열리면 기존 파이프라인과 비용·품질을 비교해 볼 만합니다.</div></li>
+<li><strong><a href="https://aifrontierpost.com/articles/mistral-discovery-open-science-team-dec22/">미스트랄, 오픈 사이언스 연구팀 ‘Mistral Discovery’ 출범</a></strong> (12월 22일) — 약 12명의 과학자가 CNRS·INRIA·CERN 등과 협력해 오픈 모델·데이터셋으로 기초과학 문제를 다루는 연구팀을 발표했고, 첫 과제로 공개 수학 데이터셋 구축을 내걸었습니다. CERN 협력은 의향서 단계입니다.
+<div class="benefit">공개 수학·과학 데이터셋이 늘면 자체 모델 평가와 파인튜닝에 쓸 검증 가능한 자료를 구하기 쉬워집니다.</div></li>
+<li><strong><a href="https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/">SAP, AI 기업계획 스타트업 Pigment 인수 독점 협상</a></strong> (12월 22일 발표) — SAP와 파리 기반 AI 네이티브 기업계획 플랫폼 Pigment가 인수 독점 협상에 들어갔고, 규제 승인을 거쳐 2027년 상반기 마무리가 예상됩니다. 거래 조건은 공개되지 않았고, 약 30억 달러라는 금액은 익명 소식통 인용 보도입니다.
+<div class="benefit">ERP 대기업이 AI 계획 도구를 흡수하는 흐름이라, 기업용 AI 도입 시 기존 ERP와의 통합 방향을 함께 보는 것이 좋습니다.</div></li>
+<li><strong><a href="https://en.sedaily.com/business/2026/12/22/ai-assistant-startup-pickle-raises-73-million">한국 AI 에이전트 Pickle, 7,300만 달러 조달 발표</a></strong> (12월 22일) — 전화·예약·쇼핑을 대행하는 개인 AI 에이전트 Pickle이 7,300만 달러(약 1,000억 원) 조달을 발표했고, 국내 월간활성사용자가 약 2개월 만에 100만 명으로 늘었다고 밝혔습니다. 조달액이 단일 라운드인지 누적액인지는 보도 간 해석이 엇갈리고, MAU는 회사 자체 집계입니다.
+<div class="benefit">국내에서 ‘대신 전화 걸어주는’ 생활형 에이전트가 실제로 쓰이기 시작했다는 신호로, 에이전트 UX와 권한 설계 사례로 참고할 만합니다.</div></li>
+<li><strong><a href="https://www.neowin.net/news/arc-is-officially-dead-all-services-have-been-shut-down/">Arc 브라우저, Mac·Windows 서비스 최종 종료</a></strong> (12월 22일) — The Browser Company가 Arc의 Mac·Windows 서비스를 종료하고 계정을 비활성화했으며, 개인정보는 30일 내 삭제 예정입니다. AI 시대 보안 위협으로 유지 비용이 커져 인력을 AI 네이티브 후속 브라우저 Dia로 전환한다고 밝혔습니다.
+<div class="benefit">브라우저를 업무 기반으로 쓰는 팀은 데이터 내보내기와 대체 브라우저 전환을 서둘러야 하고, AI 기능이 보안 유지 비용을 어떻게 바꾸는지도 보여줍니다.</div></li>
+<li><strong><a href="https://www.dataist.ai/news/cognition-brings-its-devin-coding-agent-to-iphone-and-ipad/">코그니션, 코딩 에이전트 Devin iPhone·iPad 앱 정식 출시</a></strong> (12월 22일) — 베타였던 Devin iOS 앱이 정식 출시돼, 모바일에서 클라우드 코딩 세션을 시작하고 결정이 필요할 때 푸시 알림을 받아 PR 검토·병합까지 할 수 있습니다. 실행은 온디바이스가 아닌 코그니션 클라우드에서 이뤄집니다.
+<div class="benefit">긴 코딩 작업을 맡겨 두고 이동 중에 승인·검토만 하는 흐름이 현실화되고 있어, 에이전트 운영 방식을 비동기로 바꾸는 데 참고됩니다.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>X에서 뜨는 AI</h2>
+<ul>
+<li><strong><a href="https://aicoder.com/news/news-20261222-elon-musk-xai-1-8t-3-6t-looped-teacher-rl-evaluator">머스크, xAI 1.8조 파라미터 루프드 모델 “이번 주 학습 완료”</a></strong> (12월 22일 X 게시) — 일론 머스크가 xAI의 1.8T 루프드 아키텍처 모델이 이번 주 학습을 마치고, 3.6T 모델은 너무 커서 직접 서빙 대신 교사 모델·강화학습 평가자로 쓰겠다고 밝혔습니다. 공식 모델 카드나 벤치마크는 아직 없습니다.
+<div class="benefit">큰 모델을 교사·평가자로 쓰는 증류 전략이 프런티어 랩의 표준이 되고 있어, 작은 모델을 키우는 설계에도 같은 패턴을 적용할 수 있습니다.</div></li>
+<li><strong><a href="https://cryptobriefing.com/deepnote-data-apps-benchmark-claude-code/">“AI가 만든 데이터 앱 250개 중 17개만 완전 정확” 벤치마크 화제</a></strong> (12월 22일 확산) — Deepnote가 코딩 에이전트 5개에 같은 프롬프트 50개를 줘 데이터 앱 250개를 만들게 한 결과, 오류 없이 정확·유용한 앱은 17개(6.8%)뿐이었습니다. Claude Code가 품질 1위, Codex는 비용 효율에서 앞섰다는 결과가 확산됐고, 자체 벤치마크라는 한계가 있습니다.
+<div class="benefit">같은 모델이라도 도구 환경(하네스)에 따라 결과가 달라진다는 점이 드러나, 에이전트 도입 시 검증 단계와 테스트를 설계에 포함해야 합니다.</div></li>
+<li><strong><a href="https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/">Grok Bot, iMessage 단체 채팅 진출</a></strong> (12월 22일 발표) — Grok Bot이 iMessage를 지원해 개인 메시지는 물론 친구 단체 채팅에 초대할 수 있게 됐고, 식당 후보를 투표로 정하고 예약 링크를 공유하는 데모가 공개됐습니다.
+<div class="benefit">에이전트가 메신저 안에 상주하는 경쟁이 본격화되고 있어, 협업 도구 안 에이전트의 권한·개인정보 범위를 따져 보는 기준이 필요합니다.</div></li>
+</ul>
+<p class="note">X 화제는 게시·확산 기준이며, 게시물 내용은 검증된 사실과 구분해서 봐야 합니다.</p>
+</section>
+
+<section>
+<h2>오픈웨이트 LLM 랭킹</h2>
+<p class="note">BenchLeader 오픈웨이트 순위, 2026-12-22 기준입니다(대상 모델 210개, 내려받아 직접 실행 가능한 오픈웨이트 모델만 품질 점수 순). 전날과 비교하면 Kimi K3가 2위로 올라서고 DeepSeek V4.1 Flash가 3위로 내려갔습니다.</p>
+<ol>
+<li><strong>Kimi K3.1 Pro (max)</strong> (Moonshot AI) · 66.7 — 1위 유지(전날 67.0).
+<div class="benefit">자체 호스팅으로 최고 수준 품질을 데이터 외부 유출 없이 쓸 수 있습니다.</div></li>
+<li><strong>Kimi K3 (max)</strong> (Moonshot AI) · 64.6 — 3위에서 2위로 상승.
+<div class="benefit">K3.1 Pro보다 가벼운 구성으로 품질을 비교해 볼 수 있습니다.</div></li>
+<li><strong>DeepSeek V4.1 Flash 1214 (max)</strong> · 64.5 — 2위에서 3위로 하락.
+<div class="benefit">최신 개선분을 자체 환경에서 바로 시험해 볼 후보입니다.</div></li>
+<li><strong>Muse Spark Open (xhigh)</strong> (Meta) · 64.1 — 4위 유지.
+<div class="benefit">Meta 계열 오픈웨이트를 자체 환경에서 시험할 후보입니다.</div></li>
+<li><strong>GLM 5.3 Flash</strong> · 64.0 — 5위 유지.
+<div class="benefit">빠른 응답이 필요한 대량 처리용 자체 모델 후보로 검토할 만합니다.</div></li>
+</ol>
+<p><a href="https://www.benchleader.com/leaderboards/best/open-weights-top">전체 랭킹 보기</a></p>
+</section>
+
+<section>
+<h2>GitHub 랭킹</h2>
+<p class="note">GitHub Trending 일간 목록에서 AI 관련 저장소만 골라, 그날 얻은 별 수 순으로 정렬했습니다(누적 별순 아님). 2026-12-23 아침 07:58 KST 조회 기준이며, GitHub의 일간 집계 구간과 조회 시점에 따라 별 수는 계속 변합니다.</p>
+<ol>
+<li><strong>NVIDIA/NOCA</strong> · 하루 +3,282 — 격리된 대상 머신에서 데스크톱·브라우저·터미널을 조작하는 컴퓨터 사용 에이전트와 CLI.
+<div class="benefit">컴퓨터 사용 에이전트를 격리 환경에서 안전하게 시험하는 구조를 참고할 수 있습니다.</div></li>
+<li><strong>google/GNM</strong> · 하루 +2,300 — 파라메트릭 인체 모델과 인식 스택의 오픈 생태계.
+<div class="benefit">3D 아바타·인체 인식 파이프라인의 공개 기반을 검토할 때 유용합니다.</div></li>
+<li><strong>Leonxlnx/cinetic</strong> · 하루 +1,932 — 코딩 에이전트가 연출하는 시네마틱 런칭 필름·모션 디자인 도구.
+<div class="benefit">제품 소개 영상을 편집 가능한 코드 자산으로 만들어 반복 수정과 버전 관리를 쉽게 할 수 있습니다.</div></li>
+<li><strong>openhackai/OpenHack</strong> · 하루 +1,088 — 로컬에서 도는 AI 보안 스캐너·침투 테스트 하네스.
+<div class="benefit">권한 있는 자기 웹앱을 대상으로 AI 보안 점검을 로컬에서 돌려볼 수 있습니다.</div></li>
+<li><strong>NVIDIA/garak</strong> · 하루 +1,024 — LLM 취약점 스캐너.
+<div class="benefit">배포 전 LLM 앱의 프롬프트 인젝션 등 취약점을 체계적으로 점검하는 데 쓸 수 있습니다.</div></li>
+</ol>
+<p><a href="https://github.com/trending">집계 원본 보기</a></p>
+</section>
+
+<section>
+<h2>Claude Code 스킬 랭킹</h2>
+<p class="note">GitHub 별 총합 기준, 2026-12-22 집계입니다(후보 1,394개를 검사해 SKILL.md 보유·라이선스 확인 등 검사를 통과한 상위 항목). 별은 품질이 아니라 관심의 지표이니 설치 전 내용을 읽어보세요.</p>
+<ol>
+<li><strong>mattpocock/skills</strong> · 354,815 — 작고 조합 가능한 실무 엔지니어링 스킬 팩.
+<div class="benefit">프레임워크에 전 과정을 맡기지 않고 필요한 스킬만 골라 자기 방식대로 조정할 수 있습니다.</div></li>
+<li><strong>obra/superpowers</strong> · 341,951 — 명세·계획·테스트 우선 개발과 리뷰를 절차로 강제하는 스킬 모음.
+<div class="benefit">큰 작업을 맡길 때 에이전트가 단계를 건너뛰는 일을 줄입니다.</div></li>
+<li><strong>affaan-m/ECC</strong> · 326,407 — 스킬 311개·에이전트 71개·훅·규칙을 담은 대형 플러그인.
+<div class="benefit">계획·테스트·리뷰·학습을 한 번에 갖추고 싶을 때 살펴볼 만합니다.</div></li>
+<li><strong>DietrichGebert/ponytail</strong> · 217,881 — 검증과 보안을 줄이지 않으면서 필요한 만큼만 코드를 쓰게 하는 스킬.
+<div class="benefit">과잉 구현을 줄여 코드 양과 유지보수 비용을 낮추는 데 직접 도움이 됩니다.</div></li>
+<li><strong>anthropics/skills</strong> · 210,631 — Anthropic 공식 스킬 모음(문서·디자인·MCP 빌딩 등).
+<div class="benefit">공식 제공이라 호환성과 신뢰도가 높고, 스킬 작성법을 배우기 좋습니다.</div></li>
+</ol>
+<p><a href="https://github.com/selan-ai/top-claude-code-skills">전체 랭킹 보기</a></p>
+</section>
+
+<nav class="datenav" aria-label="날짜 이동"><a href="./2026-12-22.html">← 12월 22일</a><a class="home" href="./index.html">목록</a><span>다음 날짜 없음 →</span></nav>
+
+<footer>공개 자료만으로 만들었습니다. 각 항목의 날짜와 집계 기준을 함께 적었으니, 링크에서 원문을 확인하세요.</footer>
+</main>
+<script>
+const synth = window.speechSynthesis;
+function speakReport(){
+  if(!synth){ alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.'); return; }
+  synth.cancel();
+  const clone = document.getElementById('report').cloneNode(true); clone.querySelectorAll('.datenav').forEach(n=>n.remove()); const text = clone.innerText.replace(/🔊|정지/g,'');
+  const chunks = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+  chunks.forEach(chunk=>{
+    const u = new SpeechSynthesisUtterance(chunk.trim());
+    u.lang = 'ko-KR';
+    synth.speak(u);
+  });
+}
+document.getElementById('listen').addEventListener('click', speakReport);
+document.getElementById('stop').addEventListener('click', ()=> synth && synth.cancel());
+</script>
+</body>
+</html>
